@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GramáticaMente – Spanish A1 &amp; A2</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Crimson+Pro:wght@300;400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1117;--surface:#161b27;--card:#1c2333;--border:#2a3347;--border2:#3a4a66;--ink:#e8edf5;--muted:#6b7a99;--cyan:#00d4aa;--cyan-bg:rgba(0,212,170,0.08);--gold:#f5c842;--gold-bg:rgba(245,200,66,0.08);--red:#ff6b6b;--red-bg:rgba(255,107,107,0.1);--green:#51cf66;--green-bg:rgba(81,207,102,0.1);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);font-family:'Crimson Pro',Georgia,serif;color:var(--ink);min-height:100vh;background-image:radial-gradient(ellipse at 0% 0%,rgba(0,212,170,0.04) 0%,transparent 60%),radial-gradient(ellipse at 100% 100%,rgba(116,192,252,0.04) 0%,transparent 60%);}
+header{background:var(--surface);border-bottom:1px solid var(--border);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:100;}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;color:var(--ink);letter-spacing:-.5px;}.logo span{color:var(--cyan);}
+.score-pill{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);display:flex;gap:16px;}
+.sp{display:flex;flex-direction:column;align-items:center;}.sp-n{font-size:.9rem;color:var(--cyan);font-weight:500;}.sp-l{font-size:.5rem;text-transform:uppercase;letter-spacing:1px;}
+#screen-select{max-width:900px;margin:0 auto;padding:36px 20px;}
+.sel-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:2px;color:var(--cyan);margin-bottom:8px;}
+.sel-title{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--ink);margin-bottom:6px;letter-spacing:-1px;line-height:1.1;}
+.sel-sub{color:var(--muted);font-size:.95rem;margin-bottom:30px;}
+.topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.topic-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.topic-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--tc-color,var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .2s;}
+.topic-card:hover{border-color:var(--tc-color,var(--cyan));transform:translateY(-2px);}.topic-card:hover::after{transform:scaleX(1);}
+.tc-icon{font-size:1.8rem;margin-bottom:10px;display:block;}.tc-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--ink);margin-bottom:3px;}
+.tc-sub{font-size:.78rem;color:var(--muted);margin-bottom:10px;line-height:1.4;}
+.tc-tags{display:flex;gap:5px;flex-wrap:wrap;}.tc-tag{font-family:'JetBrains Mono',monospace;font-size:.52rem;text-transform:uppercase;letter-spacing:1px;padding:2px 6px;border-radius:4px;background:var(--border);color:var(--muted);}
+.tc-tag.gram{background:var(--cyan-bg);color:var(--cyan);}.tc-tag.voc{background:var(--gold-bg);color:var(--gold);}.tc-tag.err{background:var(--red-bg);color:var(--red);}
+#screen-ex{display:none;max-width:720px;margin:0 auto;padding:24px 20px;}
+.ex-topbar{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;}
+.back-btn{background:none;border:1px solid var(--border2);border-radius:6px;padding:5px 12px;font-family:'Syne',sans-serif;font-size:.72rem;color:var(--muted);cursor:pointer;transition:all .15s;}
+.back-btn:hover{border-color:var(--ink);color:var(--ink);}
+.ex-topic-info{flex:1;}.ex-topic-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--ink);}.ex-topic-sub{font-size:.75rem;color:var(--muted);}
+.mode-tabs{display:flex;gap:5px;flex-wrap:wrap;}
+.mode-tab{font-family:'JetBrains Mono',monospace;font-size:.58rem;text-transform:uppercase;letter-spacing:1px;padding:5px 9px;border-radius:6px;border:1px solid var(--border2);color:var(--muted);cursor:pointer;transition:all .15s;background:none;}
+.mode-tab.active{background:var(--cyan);border-color:var(--cyan);color:var(--bg);}
+.mode-tab.err-tab.active{background:var(--red);border-color:var(--red);color:#fff;}
+.mode-tab:hover:not(.active){border-color:var(--cyan);color:var(--cyan);}
+.mode-tab.err-tab:hover:not(.active){border-color:var(--red);color:var(--red);}
+.err-count{display:inline-block;background:var(--red);color:#fff;border-radius:10px;padding:1px 6px;font-size:.55rem;margin-left:4px;}
+.prog-wrap{margin-bottom:18px;}.prog-info{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--muted);margin-bottom:5px;}
+.prog-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden;}.prog-fill{height:100%;background:var(--cyan);border-radius:2px;transition:width .4s;}.prog-fill.review{background:var(--red);}
+.ex-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px;margin-bottom:14px;animation:cardIn .22s ease;}
+@keyframes cardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.ex-meta{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap;}
+.ex-badge{font-family:'JetBrains Mono',monospace;font-size:.55rem;text-transform:uppercase;letter-spacing:1px;padding:3px 8px;border-radius:4px;}
+.ex-badge.gram{background:var(--cyan-bg);color:var(--cyan);border:1px solid rgba(0,212,170,.2);}
+.ex-badge.voc{background:var(--gold-bg);color:var(--gold);border:1px solid rgba(245,200,66,.2);}
+.ex-badge.mode{background:var(--border);color:var(--muted);}
+.ex-badge.review{background:var(--red-bg);color:var(--red);border:1px solid rgba(255,107,107,.3);}
+.ex-rule{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--cyan);margin-bottom:8px;}
+.ex-question{font-size:1.3rem;color:var(--ink);line-height:1.5;margin-bottom:4px;font-weight:300;}
+.ex-instruction{font-size:.8rem;color:var(--muted);margin-bottom:18px;font-style:italic;}
+.opts{display:flex;flex-direction:column;gap:9px;}
+.opt{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:11px 15px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:11px;font-size:.98rem;color:var(--ink);text-align:left;}
+.opt:hover:not(:disabled){border-color:var(--cyan);background:var(--cyan-bg);}
+.opt.correct{border-color:var(--green);background:var(--green-bg);color:var(--green);}
+.opt.wrong{border-color:var(--red);background:var(--red-bg);color:var(--red);}
+.opt-ltr{width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.6rem;font-weight:700;flex-shrink:0;}
+.fill-wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.fill-inp{background:var(--card);border:1.5px solid var(--border2);border-radius:8px;padding:10px 14px;font-family:'Crimson Pro',serif;font-size:1.1rem;color:var(--ink);outline:none;min-width:160px;transition:border-color .2s;}
+.fill-inp:focus{border-color:var(--cyan);}.fill-inp.correct{border-color:var(--green);background:var(--green-bg);}.fill-inp.wrong{border-color:var(--red);background:var(--red-bg);}
+.fill-btn{background:var(--cyan);border:none;border-radius:8px;padding:10px 18px;font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--bg);cursor:pointer;transition:opacity .15s;}.fill-btn:hover{opacity:.85;}
+.order-wrap{display:flex;flex-direction:column;gap:12px;}
+.order-label{font-family:'JetBrains Mono',monospace;font-size:.58rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:3px;}
+.order-chips{display:flex;gap:7px;flex-wrap:wrap;min-height:40px;}
+.order-zone{background:var(--card);border:1.5px dashed var(--border2);border-radius:10px;padding:9px 12px;display:flex;gap:7px;flex-wrap:wrap;min-height:50px;align-items:center;}.order-zone.active{border-color:var(--cyan);}
+.chip{background:var(--border);border:1px solid var(--border2);border-radius:6px;padding:5px 11px;font-size:.92rem;color:var(--ink);cursor:pointer;transition:all .15s;user-select:none;}
+.chip:hover{background:var(--cyan-bg);border-color:var(--cyan);color:var(--cyan);}
+.chip.placed{background:var(--cyan-bg);border-color:var(--cyan);color:var(--cyan);}
+.chip.correct-chip{background:var(--green-bg);border-color:var(--green);color:var(--green);}
+.chip.wrong-chip{background:var(--red-bg);border-color:var(--red);color:var(--red);}
+.check-btn{background:var(--cyan);border:none;border-radius:8px;padding:9px 20px;font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--bg);cursor:pointer;transition:opacity .15s;align-self:flex-start;}.check-btn:hover{opacity:.85;}
+.feedback{border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.55;display:none;margin-top:10px;animation:cardIn .2s ease;}
+.feedback.ok{background:var(--green-bg);border:1px solid rgba(81,207,102,.3);color:var(--green);}
+.feedback.err{background:var(--red-bg);border:1px solid rgba(255,107,107,.3);color:var(--red);}
+.feedback .tip{color:var(--muted);font-size:.8rem;display:block;margin-top:4px;font-style:italic;}
+.next-btn{width:100%;background:var(--surface);border:1.5px solid var(--border2);border-radius:10px;padding:11px;font-family:'Syne',sans-serif;font-weight:700;font-size:.8rem;color:var(--ink);cursor:pointer;transition:all .15s;display:none;}
+.next-btn:hover{border-color:var(--cyan);color:var(--cyan);}.next-btn.show{display:block;}
+#screen-result{display:none;max-width:540px;margin:0 auto;padding:52px 20px;text-align:center;animation:cardIn .4s ease;}
+.res-icon{font-size:3.8rem;margin-bottom:12px;}
+.res-title{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;letter-spacing:-1px;margin-bottom:6px;}
+.res-sub{color:var(--muted);margin-bottom:24px;font-size:.92rem;}
+.res-stats{display:flex;gap:10px;justify-content:center;margin-bottom:22px;flex-wrap:wrap;}
+.res-stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 20px;}
+.res-stat-n{font-family:'Syne',sans-serif;font-weight:800;font-size:1.9rem;color:var(--cyan);}
+.res-stat-l{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.res-err-box{background:var(--red-bg);border:1px solid rgba(255,107,107,.3);border-radius:12px;padding:16px 20px;margin-bottom:20px;text-align:left;}
+.res-err-title{font-family:'JetBrains Mono',monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--red);margin-bottom:10px;}
+.res-err-item{font-size:.85rem;color:var(--muted);margin-bottom:6px;line-height:1.4;}.res-err-item strong{color:var(--ink);}
+.res-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.rbtn{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;padding:9px 20px;border-radius:8px;cursor:pointer;transition:all .15s;}
+.rbtn-p{background:var(--cyan);border:none;color:var(--bg);}.rbtn-p:hover{opacity:.85;}
+.rbtn-r{background:var(--red);border:none;color:#fff;}.rbtn-r:hover{opacity:.85;}
+.rbtn-g{background:none;border:1.5px solid var(--border2);color:var(--muted);}.rbtn-g:hover{border-color:var(--ink);color:var(--ink);}
+@media(max-width:620px){.topic-grid{grid-template-columns:1fr 1fr;}.sel-title{font-size:1.7rem;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Gramatica<span>Mente</span></div>
+  <div class="score-pill">
+    <div class="sp"><span class="sp-n" id="sc-ok">0</span><span class="sp-l">Correct</span></div>
+    <div class="sp"><span class="sp-n" id="sc-tot">0</span><span class="sp-l">Total</span></div>
+    <div class="sp"><span class="sp-n" id="sc-pct">--</span><span class="sp-l">Score</span></div>
+  </div>
+</header>
+
+<div id="screen-level">
+  <div style="max-width:700px;margin:0 auto;padding:52px 20px;text-align:center;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.65rem;text-transform:uppercase;letter-spacing:2px;color:var(--cyan);margin-bottom:12px;">Spanish Grammar Practice · Mexico</div>
+    <div style="font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;color:var(--ink);letter-spacing:-1px;margin-bottom:8px;line-height:1.1;">Choose your level</div>
+    <div style="color:var(--muted);font-size:.95rem;margin-bottom:40px;">Select the level that matches your class</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:520px;margin:0 auto;">
+      <div onclick="selectLevel('a1')" style="background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:32px 20px;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='#00d4aa';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='none'">
+        <div style="font-size:2.8rem;margin-bottom:14px;">🌱</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:2px;color:var(--cyan);margin-bottom:6px;">Level A1</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--ink);margin-bottom:8px;">Principiante</div>
+        <div style="font-size:.82rem;color:var(--muted);line-height:1.5;">Greetings · Numbers · Family · Colours · Food · Jobs · Home · Sports</div>
+        <div style="margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted);">8 topics · 360 exercises</div>
+      </div>
+      <div onclick="selectLevel('a2')" style="background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:32px 20px;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='#f5c842';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='none'">
+        <div style="font-size:2.8rem;margin-bottom:14px;">🌿</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:6px;">Level A2</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--ink);margin-bottom:8px;">Pre-intermedio</div>
+        <div style="font-size:.82rem;color:var(--muted);line-height:1.5;">Routines · Health · Travel · Hotels · Free time · Celebrations · City · Past tenses</div>
+        <div style="margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--muted);">8 topics · 360 exercises</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="screen-select" style="display:none">
+  <div style="max-width:900px;margin:0 auto;padding:16px 20px 4px;">
+    <button onclick="goToLevels()" style="background:none;border:1px solid var(--border2);border-radius:6px;padding:5px 12px;font-family:'Syne',sans-serif;font-size:.72rem;color:var(--muted);cursor:pointer;margin-bottom:16px;">← Levels</button>
+  </div>
+  <div class="sel-eyebrow" id="sel-eyebrow" style="max-width:900px;margin:0 auto;padding:0 20px;">A1 · Principiante · Mexico</div>
+  <div class="sel-title" style="max-width:900px;margin:0 auto;padding:4px 20px 6px;">What do you want<br>to practise today?</div>
+  <div class="sel-sub" style="max-width:900px;margin:0 auto;padding:0 20px 24px;">Choose a topic then pick a mode. Your mistakes are saved for review.</div>
+  <div class="topic-grid" id="topic-grid" style="max-width:900px;margin:0 auto;padding:0 20px 40px;"></div>
+</div>
+
+<div id="screen-ex">
+  <div class="ex-topbar">
+    <button class="back-btn" onclick="goBack()">Back to topics</button>
+    <div class="ex-topic-info">
+      <div class="ex-topic-name" id="ex-topic-name">--</div>
+      <div class="ex-topic-sub"  id="ex-topic-sub">--</div>
+    </div>
+    <div class="mode-tabs" id="mode-tabs"></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-info"><span id="prog-text">Q 1 of 20</span><span id="prog-streak">0 streak</span></div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+  <div id="ex-area"></div>
+  <button class="next-btn" id="next-btn" onclick="nextQ()">Next question &rarr;</button>
+</div>
+
+<div id="screen-result">
+  <div class="res-icon"  id="res-icon">&#127942;</div>
+  <div class="res-title" id="res-title">Excellent!</div>
+  <div class="res-sub"   id="res-sub">Done</div>
+  <div class="res-stats">
+    <div class="res-stat"><div class="res-stat-n" id="res-ok">0</div><div class="res-stat-l">Correct</div></div>
+    <div class="res-stat"><div class="res-stat-n" id="res-tot">0</div><div class="res-stat-l">Total</div></div>
+    <div class="res-stat"><div class="res-stat-n" id="res-pct">--</div><div class="res-stat-l">Score</div></div>
+  </div>
+  <div class="res-err-box" id="res-err-box" style="display:none">
+    <div class="res-err-title" id="res-err-title">Added to review</div>
+    <div id="res-err-list"></div>
+  </div>
+  <div class="res-btns" id="res-btns"></div>
+</div>
+
+<!-- DATA (topics defined in gramatica-data.js in the same folder) -->
+<script>
+var topics = [
+{id:'greetings',icon:'&#128075;',name:'Greetings & Introductions',sub:'Saludos - llamarse - ser',color:'#00d4aa',
+tags:[['gram','llamarse/ser'],['voc','Greetings']],
+exercises:[
+{type:'mc',badge:'gram',rule:'Verb: llamarse',q:'Complete: Yo ___ Maria.',opts:['me llamo','te llamas','se llama','nos llamamos'],correct:0,tip:'llamarse: me llamo / te llamas / se llama / nos llamamos / se llaman'},
+{type:'mc',badge:'gram',rule:'Verb: llamarse',q:'Complete: ¿Cómo ___ (tú)?',opts:['me llamo','te llamas','se llama','se llaman'],correct:1,tip:'Use te llamas for tu (informal you).'},
+{type:'mc',badge:'voc',rule:'Greetings - time of day',q:'Which greeting is used in the morning?',opts:['Buenas noches','Buenas tardes','Buenos dias','Hasta luego'],correct:2,tip:'Buenos dias=morning, Buenas tardes=afternoon, Buenas noches=evening/night'},
+{type:'mc',badge:'gram',rule:'Verb: ser - nationality',q:'She is Mexican. Correct sentence:',opts:['Ella soy mexicana.','Ella es mexicana.','Ella ser mexicana.','Ella eres mexicana.'],correct:1,tip:'ser: soy/eres/es/somos/son. ella goes with es'},
+{type:'mc',badge:'voc',rule:'Farewells',q:'¿Cómo se dice en en español "See you tomorrow"?',opts:['Hasta luego','Hasta mañana','Buenas noches','De nada'],correct:1,tip:'Hasta mañana=see you tomorrow, Hasta luego=see you later'},
+{type:'mc',badge:'gram',rule:'Personal pronouns',q:'What is the Spanish for we?',opts:['ellos','nosotros','ustedes','ellas'],correct:1,tip:'yo/tu/el-ella/nosotros/ustedes/ellos-ellas'},
+{type:'mc',badge:'voc',rule:'Courtesy expressions',q:'How do you say "You are welcome"?',opts:['Lo siento','Por favor','De nada','Gracias'],correct:2,tip:'De nada=welcome, Lo siento=sorry, Por favor=please'},
+{type:'mc',badge:'gram',rule:'ser - origin',q:'Complete: De dónde ___ usted?',opts:['soy','eres','es','son'],correct:2,tip:'Usted (formal you) uses es, same as el/ella.'},
+{type:'mc',badge:'voc',rule:'Introductions - age',q:'How old are you? in Spanish:',opts:['¿Cómo te llamas?','¿Cuántos años tienes?','¿De dónde eres?','¿Qué tal?'],correct:1,tip:'¿Cuántos años tienes? Answer: Tengo + number + años.'},
+{type:'mc',badge:'gram',rule:'ser - profession',q:'Complete: El ___ maestro.',opts:['estoy','eres','soy','es'],correct:3,tip:'el/ella goes with es. No article with professions after ser.'},
+{type:'mc',badge:'voc',rule:'Greetings - informal',q:'Which is an informal greeting?',opts:['Buenos dias','¿Cómo esta usted?','Qué tal!','Mucho gusto'],correct:2,tip:'¿Qué tal! / Hola! are informal. Cómo esta usted? is formal.'},
+{type:'mc',badge:'gram',rule:'llamarse - ustedes',q:'Complete: ¿Cómo ___ (ustedes)?',opts:['me llaman','se llaman','te llaman','nos llamamos'],correct:1,tip:'ustedes goes with se llaman. Same as ellos/ellas.'},
+{type:'mc',badge:'voc',rule:'Meeting someone',q:'Nice to meet you in Spanish:',opts:['Hasta luego','Igualmente','Mucho gusto','Lo siento'],correct:2,tip:'Mucho gusto = Nice to meet you. Igualmente = Likewise.'},
+{type:'mc',badge:'gram',rule:'ser - plural',q:'Complete: Nosotros ___ estudiantes.',opts:['soy','eres','es','somos'],correct:3,tip:'nosotros goes with somos. ser: soy/eres/es/somos/son'},
+{type:'mc',badge:'voc',rule:'¿Cómo estas?',q:'¿Cómo estas? means:',opts:['What is your name?','Where are you from?','How are you?','How old are you?'],correct:2,tip:'¿Cómo estas? = How are you? (informal)'},
+{type:'mc',badge:'gram',rule:'ser vs estar - feeling',q:'I am fine (conditions or states) uses:',opts:['Soy bien.','Estoy bien.','Tengo bien.','Llamo bien.'],correct:1,tip:'ESTAR for temporary states: estoy bien/mal/cansado. SER for permanent traits.'},
+{type:'mc',badge:'voc',rule:'Age expression',q:'I am twenty-five years old:',opts:['Tengo veinticinco años.','Soy veinticinco años.','Estoy veinticinco años.','Llevo veinticinco años.'],correct:0,tip:'Age always uses TENER: Tengo + number + años.'},
+{type:'mc',badge:'gram',rule:'ser - they',q:'Complete: Ellas ___ de Guadalajara.',opts:['somos','son','eres','soy'],correct:1,tip:'ellos/ellas/ustedes goes with son'},
+{type:'mc',badge:'voc',rule:'Formal vs informal',q:'Which expression is formal?',opts:['Qué tal!','¿Cómo esta usted?','¡Hola!','¿Qué onda?'],correct:1,tip:'¿Cómo esta usted? uses usted. Que onda! is very informal Mexican Spanish.'},
+{type:'mc',badge:'gram',rule:'llamarse - nosotros',q:'Complete: Nosotros ___ los Garcia.',opts:['me llamo','te llamas','se llaman','nos llamamos'],correct:3,tip:'nosotros goes with nos llamamos'},
+{type:'fill',badge:'gram',rule:'ser - yo',q:'Yo ___ de Mexico.',blank:'soy',hint:'ser - yo',tip:'Ser is used for origin. yo goes with soy'},
+{type:'fill',badge:'gram',rule:'llamarse - yo',q:'Me ___ Carlos.',blank:'llamo',hint:'llamarse - yo me ___',tip:'yo me llamo = my name is'},
+{type:'fill',badge:'voc',rule:'Greeting - morning',q:'___ dias, cómo esta usted?',blank:'Buenos',hint:'Good morning = ___ dias',tip:'Buenos dias is the morning greeting.'},
+{type:'fill',badge:'gram',rule:'ser - tu',q:'¿De dónde ___ (tú)?',blank:'eres',hint:'ser - tu',tip:'tu goes with eres.'},
+{type:'fill',badge:'voc',rule:'Courtesy',q:'A: Gracias. B: De ___.',blank:'nada',hint:'Welcome = De ___',tip:'De nada = You\'re welcome.'},
+{type:'fill',badge:'gram',rule:'llamarse - ella',q:'Ella se ___ Sofia.',blank:'llama',hint:'llamarse - ella se ___',tip:'el/ella/usted goes with se llama'},
+{type:'fill',badge:'voc',rule:'Farewell',q:'Hasta ___ (See you later!)',blank:'luego',hint:'See you later = Hasta ___',tip:'Hasta luego=later, Hasta mañana=tomorrow'},
+{type:'fill',badge:'gram',rule:'ser - nosotros',q:'Nosotros ___ mexicanos.',blank:'somos',hint:'ser - nosotros',tip:'nosotros goes with somos'},
+{type:'fill',badge:'voc',rule:'Meeting - reply',q:'A: Mucho gusto. B: ___.',blank:'Igualmente',hint:'Likewise = ___',tip:'Igualmente = Likewise/Same here.'},
+{type:'fill',badge:'gram',rule:'ser - ellos',q:'Ellos ___ hermanos.',blank:'son',hint:'ser - ellos',tip:'ellos/ellas/ustedes goes with son'},
+{type:'fill',badge:'voc',rule:'Age question',q:'¿Cuántos años ___? (How old are you?)',blank:'tienes',hint:'tener - tu',tip:'¿Cuántos años tienes? Uses tener, not ser.'},
+{type:'fill',badge:'gram',rule:'llamarse - tu',q:'¿Cómo te ___ (tú)?',blank:'llamas',hint:'llamarse - tu te ___',tip:'tu goes with te llamas'},
+{type:'fill',badge:'voc',rule:'Greeting - informal',q:'___ ¿qué tal?',blank:'Hola',hint:'Hi = ___',tip:'Hola! is the standard informal greeting.'},
+{type:'fill',badge:'gram',rule:'ser - usted',q:'Usted ___ el profesor?',blank:'es',hint:'ser - usted',tip:'usted uses es, same as el/ella'},
+{type:'fill',badge:'voc',rule:'Sorry',q:'Lo ___, no entiendo.',blank:'siento',hint:'Sorry = Lo ___',tip:'Lo siento = I\'m sorry.'},
+{type:'ord',badge:'gram',rule:'Introduction',q:'Order: Hi, my name is Pedro.',words:['llamo','Me','Pedro.','Hola,'],sentence:'Hola, Me llamo Pedro.',tip:'Hola=Hi, Me llamo=My name is.'},
+{type:'ord',badge:'gram',rule:'Question formation',q:'Order: What is your name?',words:['te','llamas?','Como'],sentence:'¿Cómo te llamas?',tip:'Questions keep the same word order, add question marks.'},
+{type:'ord',badge:'voc',rule:'Greeting exchange',q:'Order: Good afternoon, how are you?',words:['tardes,','Buenas','estas?','como'],sentence:'Buenas tardes, cómo estas?',tip:'Buenas tardes = Good afternoon.'},
+{type:'ord',badge:'gram',rule:'ser - origin',q:'Order: I am from Monterrey.',words:['Monterrey.','de','Soy'],sentence:'Soy de Monterrey.',tip:'Soy de + city/country = I am from.'},
+{type:'ord',badge:'gram',rule:'Age expression',q:'Order: I am thirty years old.',words:['años.','treinta','Tengo'],sentence:'Tengo treinta años.',tip:'Tengo + number + años = I am ... years old.'},
+{type:'ord',badge:'voc',rule:'Formal greeting',q:'Order: Good morning, nice to meet you.',words:['gusto.','dias,','Buenos','mucho'],sentence:'Buenos dias, mucho gusto.',tip:'A common formal first meeting phrase.'},
+{type:'ord',badge:'gram',rule:'llamarse - they',q:'Order: They are called Ana and Luis.',words:['llaman','Se','Ana','y','Luis.'],sentence:'Se llaman Ana y Luis.',tip:'ellos/ellas goes with se llaman.'},
+{type:'ord',badge:'voc',rule:'Farewell',q:'Order: Goodbye, see you tomorrow!',words:['Hasta','Adios,','mañana!'],sentence:'Adios, Hasta mañana!',tip:'Adios = Goodbye. Hasta mañana = See you tomorrow.'},
+{type:'ord',badge:'gram',rule:'ser - profession',q:'Order: She is a doctor.',words:['médica.','Es'],sentence:'Es médica.',tip:'No article after es + profession.'},
+{type:'ord',badge:'gram',rule:'Full introduction',q:'Order: Hi! I am from Mexico and I am a teacher.',words:['soy','y','Hola!','Soy','de','Mexico','maestro.'],sentence:'Hola! Soy de Mexico y soy maestro.',tip:'Two uses of SER: origin and profession.'}
+]},
+
+{id:'numbers',icon:'&#128197;',name:'Numbers, Days & Months',sub:'Números - dias - meses - estaciones',color:'#f5c842',
+tags:[['voc','Numbers'],['voc','Calendar']],
+exercises:[
+{type:'mc',badge:'voc',rule:'Numbers 1-10',q:'What is cinco?',opts:['three','four','five','six'],correct:2,tip:'uno/dos/tres/cuatro/cinco/seis/siete/ocho/nueve/diez'},
+{type:'mc',badge:'voc',rule:'Days of the week',q:'Which day comes after martes?',opts:['lunes','miercoles','jueves','viernes'],correct:1,tip:'lunes-martes-miercoles-jueves-viernes-sabado-domingo'},
+{type:'mc',badge:'voc',rule:'Numbers 11-20',q:'What is quince?',opts:['13','14','15','16'],correct:2,tip:'once(11) doce(12) trece(13) catorce(14) quince(15) dieciseis(16)'},
+{type:'mc',badge:'voc',rule:'Days - weekend',q:'What are the weekend days?',opts:['lunes y martes','viernes y sabado','sabado y domingo','jueves y viernes'],correct:2,tip:'Weekend: sabado y domingo.'},
+{type:'mc',badge:'voc',rule:'Numbers 20-100',q:'What is cincuenta?',opts:['40','50','60','70'],correct:1,tip:'veinte(20) treinta(30) cuarenta(40) cincuenta(50) sesenta(60)'},
+{type:'mc',badge:'voc',rule:'Months - first half',q:'Which is the third month?',opts:['febrero','marzo','abril','enero'],correct:1,tip:'enero(1) febrero(2) marzo(3) abril(4) mayo(5) junio(6)'},
+{type:'mc',badge:'voc',rule:'Telling time',q:'Son las tres means:',opts:["It's 1 o'clock","It's 2 o'clock","It's 3 o'clock","It's 4 o'clock"],correct:2,tip:'Son las + number for 2,3,4... Es la una only for 1 oclock.'},
+{type:'mc',badge:'voc',rule:'Seasons',q:'What is el verano?',opts:['spring','summer','autumn','winter'],correct:1,tip:'primavera(spring) verano(summer) otoño(autumn) invierno(winter)'},
+{type:'mc',badge:'voc',rule:'Numbers - teens',q:'What is diecisiete?',opts:['15','16','17','18'],correct:2,tip:'quince(15) dieciseis(16) diecisiete(17) dieciocho(18) diecinueve(19)'},
+{type:'mc',badge:'voc',rule:'Months - second half',q:'Which month comes after octubre?',opts:['septiembre','agosto','noviembre','diciembre'],correct:2,tip:'septiembre-octubre-noviembre-diciembre'},
+{type:'mc',badge:'voc',rule:'Days - first day',q:'What is the first day of the Spanish week?',opts:['domingo','viernes','sabado','lunes'],correct:3,tip:'In Spanish-speaking countries the week starts on lunes (Monday).'},
+{type:'mc',badge:'voc',rule:'Numbers - large',q:'What is doscientos?',opts:['100','200','300','400'],correct:1,tip:'cien(100) doscientos(200) trescientos(300) cuatrocientos(400)'},
+{type:'mc',badge:'voc',rule:'Date expression',q:'How do you say today is the 5th of May?',opts:['Hoy es mayo cinco.','Hoy es el 5 de mayo.','Hoy esta el 5 mayo.','Hoy son el 5 de mayo.'],correct:1,tip:'Hoy es + el + number + de + month.'},
+{type:'mc',badge:'voc',rule:'Telling time - half past',q:'Son las dos y media means:',opts:["2:00","2:15","2:30","2:45"],correct:2,tip:'y media=half past, y cuarto=quarter past, menos cuarto=quarter to'},
+{type:'mc',badge:'voc',rule:'Numbers - ordinals',q:'What is tercero?',opts:['first','second','third','fourth'],correct:2,tip:'primero(1st) segundo(2nd) tercero(3rd) cuarto(4th) quinto(5th)'},
+{type:'mc',badge:'voc',rule:'Seasons - winter',q:'Which season is el invierno?',opts:['spring','summer','autumn','winter'],correct:3,tip:'invierno=winter'},
+{type:'mc',badge:'voc',rule:'Asking time',q:'¿Qué hora es? means:',opts:['What day is it?','What time is it?','What month is it?','What year is it?'],correct:1,tip:'¿Qué hora es? = What time is it?'},
+{type:'mc',badge:'voc',rule:'Months in summer',q:'Which months are summer in Mexico?',opts:['diciembre-enero-febrero','marzo-abril-mayo','junio-julio-agosto','septiembre-octubre-noviembre'],correct:2,tip:'Northern Hemisphere: summer = junio, julio, agosto'},
+{type:'mc',badge:'voc',rule:'Numbers - zero',q:'What is cero?',opts:['0','1','2','10'],correct:0,tip:'cero=0, uno=1, diez=10, cien=100'},
+{type:'mc',badge:'voc',rule:'Days abbreviations',q:'The abbreviation mie. stands for:',opts:['martes','miercoles','mayo','minutos'],correct:1,tip:'lun. mar. mie. jue. vie. sab. dom.'},
+{type:'fill',badge:'voc',rule:'Days - Spanish',q:'Monday in Spanish is ___.',blank:'lunes',hint:'l _ _ _ s',tip:'lunes=Monday, martes=Tuesday, miercoles=Wednesday'},
+{type:'fill',badge:'voc',rule:'Number - 8',q:'The number 8 in Spanish is ___.',blank:'ocho',hint:'o _ _ o',tip:'...siete ocho nueve diez'},
+{type:'fill',badge:'voc',rule:'Month - December',q:'December in Spanish is ___.',blank:'diciembre',hint:'d _ _ _ _ _ _ _ e',tip:'noviembre=November, diciembre=December'},
+{type:'fill',badge:'voc',rule:'Season - spring',q:'Spring in Spanish is la ___.',blank:'primavera',hint:'p _ _ _ _ _ _ _ a',tip:'primavera=spring, verano=summer, otoño=autumn, invierno=winter'},
+{type:'fill',badge:'voc',rule:'Telling time',q:'Son las ___ y cuarto. (quarter past four)',blank:'cuatro',hint:'4 = las ___',tip:'cuatro=four, y cuarto=quarter past, y media=half past'},
+{type:'fill',badge:'voc',rule:'Number - 20',q:'The number 20 in Spanish is ___.',blank:'veinte',hint:'v _ _ _ _ e',tip:'veinte=20, veintiuno=21, veintidos=22'},
+{type:'fill',badge:'voc',rule:'Day - Sunday',q:'Sunday in Spanish is ___.',blank:'domingo',hint:'d _ _ _ _ _ o',tip:'sabado=Saturday, domingo=Sunday'},
+{type:'fill',badge:'voc',rule:'Month - April',q:'April in Spanish is ___.',blank:'abril',hint:'a _ _ _ l',tip:'marzo=March, abril=April, mayo=May'},
+{type:'fill',badge:'voc',rule:'Telling time - 1 oclock',q:'___ la una. (It\'s one o\'clock.)',blank:'Es',hint:'Es for 1 oclock only',tip:'Es la una (singular) vs Son las dos, son las tres (plural).'},
+{type:'fill',badge:'voc',rule:'Number - 100',q:'The number 100 in Spanish is ___.',blank:'cien',hint:'c _ _ n',tip:'cien=100 (alone). ciento uno=101, doscientos=200'},
+{type:'fill',badge:'voc',rule:'Day - Wednesday',q:'Wednesday in Spanish is ___.',blank:'miercoles',hint:'m _ _ _ _ _ _ _ s',tip:'miercoles does not change in the plural!'},
+{type:'fill',badge:'voc',rule:'Date - de',q:'Hoy es el 1 ___ enero.',blank:'de',hint:'of = ___',tip:'Dates: el + number + de + month.'},
+{type:'fill',badge:'voc',rule:'Number - 15',q:'The number 15 in Spanish is ___.',blank:'quince',hint:'q _ _ _ _ e',tip:'quince=15'},
+{type:'fill',badge:'voc',rule:'Season - winter',q:'Winter in Spanish is el ___.',blank:'invierno',hint:'i _ _ _ _ _ _ o',tip:'invierno=winter'},
+{type:'fill',badge:'voc',rule:'Month - January',q:'January in Spanish is ___.',blank:'enero',hint:'e _ _ _ o',tip:'enero=January, febrero=February, marzo=March'},
+{type:'ord',badge:'voc',rule:'Seasons in order',q:'Put the seasons in order: spring to winter',words:['otoño','verano','invierno','primavera'],sentence:'primavera verano otoño invierno',tip:'primavera-verano-otoño-invierno'},
+{type:'ord',badge:'voc',rule:'Date expression',q:'Order: Today is Monday 5th of March.',words:['de','Hoy','lunes','es','el','5','marzo.'],sentence:'Hoy es lunes 5 de marzo.',tip:'Hoy es + day + el + number + de + month'},
+{type:'ord',badge:'voc',rule:'Telling time',q:'Order: It\'s half past two.',words:['media.','Son','dos','las','y'],sentence:'Son las dos y media.',tip:'Son las + hour + y + fraction'},
+{type:'ord',badge:'voc',rule:'Days - sequence',q:'Order these days: Wed Thu Fri',words:['jueves','viernes','miercoles'],sentence:'miercoles jueves viernes',tip:'miercoles=Wednesday, jueves=Thursday, viernes=Friday'},
+{type:'ord',badge:'voc',rule:'Asking the time',q:'Order: Excuse me, what time is it?',words:['hora','Que','es?','Disculpe,'],sentence:'Disculpe, ¿Qué hora es?',tip:'Disculpe=Excuse me (formal). Qué hora es?=What time is it?'},
+{type:'ord',badge:'voc',rule:'Months - sequence',q:'Order: Oct Nov Dec',words:['diciembre','noviembre','octubre'],sentence:'octubre noviembre diciembre',tip:'octubre(Oct) noviembre(Nov) diciembre(Dec)'},
+{type:'ord',badge:'voc',rule:'Age question',q:'Order: How old are you?',words:['tienes?','años','Cuántos'],sentence:'¿Cuántos años tienes?',tip:'¿Cuántos años tienes? Uses tener, not ser.'},
+{type:'ord',badge:'voc',rule:'Time - quarter past',q:'Order: It\'s quarter past three.',words:['cuarto.','tres','y','Son','las'],sentence:'Son las tres y cuarto.',tip:'y cuarto=quarter past, y media=half past'},
+{type:'ord',badge:'voc',rule:'Date - birthday',q:'Order: My birthday is the 15th of August.',words:['agosto.','de','Mi','es','cumpleaños','el','15'],sentence:'Mi cumpleaños es el 15 de agosto.',tip:'cumpleaños=birthday. el + number + de + month'},
+{type:'ord',badge:'voc',rule:'Work week',q:'Order: I work Monday to Friday.',words:['viernes.','a','Trabajo','lunes'],sentence:'Trabajo de lunes a viernes.',tip:'lunes a viernes = Monday to Friday.'}
+]},
+
+{id:'family',icon:'&#128106;',name:'Family & Relationships',sub:'La familia - tener - posesivos - adjetivos',color:'#ff9f43',
+tags:[['voc','Family'],['gram','tener'],['gram','Possessives']],
+exercises:[
+{type:'mc',badge:'voc',rule:'Family vocabulary',q:'What is hermana?',opts:['mother','aunt','sister','daughter'],correct:2,tip:'madre(mother) padre(father) hermana(sister) hermano(brother) abuela(grandmother)'},
+{type:'mc',badge:'gram',rule:'Verb: tener - yo',q:'Complete: Yo ___ dos hermaños.',opts:['tiene','tienes','tengo','tenemos'],correct:2,tip:'tener: tengo/tienes/tiene/tenemos/tienen'},
+{type:'mc',badge:'gram',rule:'Possessives - mi/mis',q:'Choose the correct possessive:',opts:['Mi padres son simpaticos.','Mis padres son simpaticos.','Mu padres son simpaticos.','Me padres son simpaticos.'],correct:1,tip:'Mi becomes mis before plural nouns. mi hermano goes to mis hermaños'},
+{type:'mc',badge:'gram',rule:'Adjective agreement - fem.',q:'Mi abuela es muy ___.',opts:['simpatico','simpaticas','simpatica','simpaticos'],correct:2,tip:'abuela=feminine singular goes with simpatica.'},
+{type:'mc',badge:'voc',rule:'Family - extended',q:'What is sobrino?',opts:['cousin','uncle','nephew','brother-in-law'],correct:2,tip:'primo(cousin) tio(uncle) sobrino(nephew) cunado(brother-in-law)'},
+{type:'mc',badge:'gram',rule:'tener - ella',q:'Complete: Ella ___ tres hijos.',opts:['tengo','tienes','tiene','tenemos'],correct:2,tip:'el/ella/usted goes with tiene'},
+{type:'mc',badge:'gram',rule:'Possessives - nuestros',q:'Our parents in Spanish is:',opts:['mi padres','nuestro padres','nuestros padres','nuestra padres'],correct:2,tip:'nuestros agrees with plural masculine noun padres.'},
+{type:'mc',badge:'voc',rule:'Family - couple',q:'What is esposo/a?',opts:['boyfriend/girlfriend','fiance/fiancee','husband/wife','partner'],correct:2,tip:'esposo/esposa=husband/wife, novio/novia=boyfriend/girlfriend'},
+{type:'mc',badge:'gram',rule:'tener - age',q:'How do you express age in Spanish?',opts:['Soy veinte años.','Estoy veinte años.','Tengo veinte años.','Llevo veinte años.'],correct:2,tip:'ALWAYS use TENER for age: Tengo + number + años.'},
+{type:'mc',badge:'gram',rule:'Possessives - su',q:'Her brother in Spanish is:',opts:['mi hermano','tu hermano','su hermano','nuestro hermano'],correct:2,tip:'Su = his/her/their/your(formal). Context tells you which one.'},
+{type:'mc',badge:'voc',rule:'Family - grandparents',q:'What is abuelos?',opts:['parents','siblings','grandparents','uncles'],correct:2,tip:'abuelo(grandfather) abuela(grandmother) abuelos(grandparents)'},
+{type:'mc',badge:'gram',rule:'tener - nosotros',q:'Complete: Nosotros ___ una familia grande.',opts:['tengo','tiene','tenemos','tienen'],correct:2,tip:'nosotros goes with tenemos'},
+{type:'mc',badge:'gram',rule:'Adjective - plural agreement',q:'My brothers are tall in Spanish:',opts:['Mis hermaños es alto.','Mis hermaños son altos.','Mi hermaños son alto.','Mis hermano son altos.'],correct:1,tip:'Plural subject goes with plural verb (son) and plural adjective (altos).'},
+{type:'mc',badge:'voc',rule:'Family - children',q:'What is hijos?',opts:['parents','brothers','children/sons','cousins'],correct:2,tip:'hijo=son/child, hija=daughter, hijos=children'},
+{type:'mc',badge:'gram',rule:'Possessives - tu vs tu',q:'In Cómo se llama tu madre? - tu means:',opts:['you','your','to you','him'],correct:1,tip:'tu (no accent) = your. tu (with accent) = you. Different words!'},
+{type:'mc',badge:'voc',rule:'Describing family',q:'Mi padre es cariñoso means:',opts:['My father is strict.','My father is funny.','My father is affectionate.','My father is tall.'],correct:2,tip:'carinoso=affectionate, estricto=strict, gracioso=funny, alto=tall'},
+{type:'mc',badge:'gram',rule:'tener - ellos',q:'Complete: Mis padres ___ tres hijos.',opts:['tengo','tiene','tenemos','tienen'],correct:3,tip:'ellos/ellas/ustedes goes with tienen'},
+{type:'mc',badge:'voc',rule:'Family - twins',q:'What is gemelos?',opts:['cousins','twins','siblings','nephews'],correct:1,tip:'gemelos=twins, hermaños=siblings, primos=cousins'},
+{type:'mc',badge:'gram',rule:'Ser - personality',q:'To describe personality use:',opts:['Mi hermana tiene simpatica.','Mi hermana es simpatica.','Mi hermana esta simpatica.','Mi hermana hay simpatica.'],correct:1,tip:'SER for permanent characteristics: personality, nationality, physical traits.'},
+{type:'mc',badge:'gram',rule:'Possessive - nuestra',q:'Choose: ___ casa es grande.',opts:['Nuestros','Nuestra','Nuestras','Nuestro'],correct:1,tip:'casa=feminine singular goes with nuestra.'},
+{type:'fill',badge:'gram',rule:'tener - yo',q:'Yo ___ un hermano mayor.',blank:'tengo',hint:'tener - yo',tip:'yo goes with tengo'},
+{type:'fill',badge:'gram',rule:'Possessive - mi',q:'___ madre se llama Elena.',blank:'Mi',hint:'My = ___',tip:'Mi (no accent) = my.'},
+{type:'fill',badge:'voc',rule:'Family member',q:'El hijo de mi tio es mi ___.',blank:'primo',hint:'cousin = ___',tip:'primo/prima=cousin'},
+{type:'fill',badge:'gram',rule:'tener - ella',q:'Mi hermana ___ dieciocho años.',blank:'tiene',hint:'tener - ella',tip:'el/ella/usted goes with tiene'},
+{type:'fill',badge:'gram',rule:'Possessive - mis',q:'___ abuelos viven en Oaxaca.',blank:'Mis',hint:'My (plural) = ___',tip:'Mis before plural nouns.'},
+{type:'fill',badge:'voc',rule:'Family - parents',q:'Mi madre y mi padre son mis ___.',blank:'padres',hint:'parents = ___',tip:'padre=father, madre=mother, padres=parents'},
+{type:'fill',badge:'gram',rule:'Adjective - no gender change',q:'Mi prima es muy ___. (intelligent)',blank:'inteligente',hint:'inteligente has no gender change',tip:'Adjectives ending in -e are the same for masc. and fem.: inteligente, joven.'},
+{type:'fill',badge:'gram',rule:'tener - nosotros',q:'Nosotros ___ cuatro primos.',blank:'tenemos',hint:'tener - nosotros',tip:'nosotros goes with tenemos'},
+{type:'fill',badge:'voc',rule:'Family - uncle',q:'El hermano de mi padre es mi ___.',blank:'tio',hint:'uncle = ___',tip:'tio=uncle, tia=aunt'},
+{type:'fill',badge:'gram',rule:'ser - description',q:'Mi padre ___ muy trabajador.',blank:'es',hint:'ser - el',tip:'SER for personality/permanent traits.'},
+{type:'fill',badge:'voc',rule:'Family size',q:'Somos ___ en mi familia: mis padres, mi hermana y yo.',blank:'cuatro',hint:'2 parents + 1 sister + you = ___',tip:'cuatro=four. Somos + number = there are ... of us.'},
+{type:'fill',badge:'gram',rule:'Possessive - su',q:'Ella vive con ___ familia.',blank:'su',hint:'her = ___',tip:'Su = his/her/their/your(formal).'},
+{type:'fill',badge:'voc',rule:'Family - daughter',q:'El opuesto de hijo es ___.',blank:'hija',hint:'daughter = ___',tip:'hijo=son, hija=daughter.'},
+{type:'fill',badge:'gram',rule:'tener - ellos',q:'Mis abuelos ___ setenta años.',blank:'tienen',hint:'tener - ellos',tip:'ellos/ellas/ustedes goes with tienen'},
+{type:'fill',badge:'voc',rule:'Family - stepfather',q:'El nuevo esposo de mi madre es mi ___.',blank:'padrastro',hint:'stepfather = ___',tip:'padrastro=stepfather, madrastra=stepmother'},
+{type:'ord',badge:'gram',rule:'tener + age',q:'Order: My grandfather is eighty years old.',words:['ochenta','tiene','Mi','años.','abuelo'],sentence:'Mi abuelo tiene ochenta años.',tip:'Tener + number + años for age. NOT ser!'},
+{type:'ord',badge:'gram',rule:'Family + tener',q:'Order: My family is very big.',words:['familia','Tengo','muy','una','grande.'],sentence:'Tengo una familia muy grande.',tip:'muy=very, grande=big. Adjectives FOLLOW the noun.'},
+{type:'ord',badge:'gram',rule:'Adjective agreement',q:'Order: My sisters are very funny.',words:['graciosas.','muy','son','hermanas','Mis'],sentence:'Mis hermanas son muy graciosas.',tip:'hermanas=feminine plural goes with graciosas.'},
+{type:'ord',badge:'voc',rule:'Family description',q:'Order: I have two brothers and one sister.',words:['hermana.','dos','una','hermaños','y','Tengo'],sentence:'Tengo dos hermaños y una hermana.',tip:'dos hermaños (masc.) una hermana (fem.).'},
+{type:'ord',badge:'gram',rule:'Asking about family',q:'Order: How many brothers do you have?',words:['hermaños','Cuántos','tienes?'],sentence:'¿Cuántos hermaños tienes?',tip:'Cuántos? (masc.) / Cuántas? (fem.) = How many?'},
+{type:'ord',badge:'gram',rule:'Possessive nuestro',q:'Order: Our grandmother is very kind.',words:['muy','abuela','es','Nuestra','amable.'],sentence:'Nuestra abuela es muy amable.',tip:'abuela=feminine goes with nuestra. amable=kind (same for masc/fem).'},
+{type:'ord',badge:'voc',rule:'Living situation',q:'Order: I live with my parents and my sister.',words:['padres','con','Vivo','y','mis','hermana.','mi'],sentence:'Vivo con mis padres y mi hermana.',tip:'Vivo con=I live with. mis padres (plural), mi hermana (singular)'},
+{type:'ord',badge:'gram',rule:'tener - ellos',q:'Order: My parents have three children.',words:['hijos.','tienen','Mis','tres','padres'],sentence:'Mis padres tienen tres hijos.',tip:'mis padres (plural) goes with tienen'},
+{type:'ord',badge:'voc',rule:'Extended family',q:'Order: My cousins live in Puebla.',words:['en','viven','primos','Mis','Puebla.'],sentence:'Mis primos viven en Puebla.',tip:'primos=cousins, vivir=to live, viven=they live'},
+{type:'ord',badge:'gram',rule:'Full description',q:'Order: She is my aunt and she is very funny.',words:['tia','es','y','Es','muy','graciosa.','mi'],sentence:'Es mi tia y es muy graciosa.',tip:'Two uses of SER: relationship and personality.'}
+]},
+
+{id:'colours',icon:'&#127912;',name:'Colours & Descriptions',sub:'Colores - ser/estar - adjetivos',color:'#a29bfe',
+tags:[['voc','Colours'],['gram','ser/estar'],['gram','Adjectives']],
+exercises:[
+{type:'mc',badge:'voc',rule:'Colours',q:'What colour is rojo?',opts:['blue','green','red','yellow'],correct:2,tip:'rojo(red) azul(blue) verde(green) amarillo(yellow) blanco(white) negro(black) naranja(orange)'},
+{type:'mc',badge:'gram',rule:'ser - colour',q:'To describe the colour of an object use:',opts:['El coche esta rojo.','El coche es rojo.','El coche tiene rojo.','El coche hay rojo.'],correct:1,tip:'SER for permanent characteristics: colour, material, nationality.'},
+{type:'mc',badge:'gram',rule:'ser vs estar - states',q:'I am tired uses:',opts:['Yo soy cansado.','Yo estoy cansado.','Yo tengo cansado.','Yo soy cansada.'],correct:1,tip:'ESTAR for temporary states: cansado(tired) feliz(happy) enfermo(ill)'},
+{type:'mc',badge:'gram',rule:'Adjective agreement - gender',q:'Complete: La camisa es ___.',opts:['rojo','roja','rojos','rojas'],correct:1,tip:'camisa=feminine singular goes with roja.'},
+{type:'mc',badge:'voc',rule:'Physical descriptions',q:'What does alto mean?',opts:['short','fat','tall','thin'],correct:2,tip:'alto(tall) bajo(short) gordo(fat) delgado(thin) guapo(handsome) feo(ugly)'},
+{type:'mc',badge:'gram',rule:'ser - physical',q:'Use ser for:',opts:['I am in the office.','I am tired today.','I am tall and slim.','I am happy right now.'],correct:2,tip:'SER: permanent traits (height, build, colour). ESTAR: temporary states and locations.'},
+{type:'mc',badge:'voc',rule:'Hair descriptions',q:'Tiene el pelo rubio means:',opts:['brown hair','black hair','blonde hair','red hair'],correct:2,tip:'rubio(blonde) moreno/castano(dark/brown) pelirrojo(red-haired) cañoso(grey)'},
+{type:'mc',badge:'gram',rule:'estar - location',q:'The school is near here uses:',opts:['La escuela es cerca.','La escuela esta cerca.','La escuela hay cerca.','La escuela tiene cerca.'],correct:1,tip:'ESTAR for location of people and things (not events).'},
+{type:'mc',badge:'gram',rule:'Adjective agreement - plural',q:'The blue cars in Spanish:',opts:['el coche azul','los coches azul','los coches azules','las coches azules'],correct:2,tip:'coches=masculine plural goes with los coches azules.'},
+{type:'mc',badge:'voc',rule:'Eye colours',q:'What does ojos verdes mean?',opts:['brown eyes','blue eyes','green eyes','black eyes'],correct:2,tip:'ojos verdes(green eyes) ojos azules(blue eyes) ojos cafes(brown eyes in Mexico)'},
+{type:'mc',badge:'gram',rule:'ser vs estar - rule',q:'Which uses ESTAR?',opts:['She is Mexican.','He is a doctor.','They are in Mexico City.','The dress is red.'],correct:2,tip:'ESTAR for location, temporary states, emotions. SER for permanent traits.'},
+{type:'mc',badge:'voc',rule:'Body parts',q:'What is la nariz?',opts:['ear','eye','nose','mouth'],correct:2,tip:'nariz(nose) oreja(ear) ojo(eye) boca(mouth) mano(hand) pie(foot)'},
+{type:'mc',badge:'gram',rule:'Adjective position',q:'In Spanish, adjectives usually go:',opts:['before the noun','after the noun','before the verb','at the end'],correct:1,tip:'Spanish: coche rojo (car red). English: red car. Descriptive adjectives follow the noun.'},
+{type:'mc',badge:'voc',rule:'Colours - light/dark',q:'What is azul claro?',opts:['dark blue','navy blue','light blue','sky blue'],correct:2,tip:'claro=light, oscuro=dark. azul claro(light blue) azul oscuro(dark blue) azul marino(navy)'},
+{type:'mc',badge:'gram',rule:'estar - feelings',q:'She is happy today uses:',opts:['Ella es feliz hoy.','Ella esta feliz hoy.','Ella tiene feliz hoy.','Ella hay feliz hoy.'],correct:1,tip:'ESTAR for temporary states/emotions.'},
+{type:'mc',badge:'voc',rule:'Describing build',q:'Es delgado means:',opts:['He is tall','He is short','He is thin','He is strong'],correct:2,tip:'delgado(thin) gordo(fat) fuerte(strong) musculos(muscular)'},
+{type:'mc',badge:'gram',rule:'ser - material',q:'The table is made of wood uses:',opts:['La mesa esta de madera.','La mesa hay de madera.','La mesa es de madera.','La mesa tiene de madera.'],correct:2,tip:'SER + de + material: es de madera(wood) de metal(metal) de plastico(plastic)'},
+{type:'mc',badge:'voc',rule:'Colours - invariable',q:'Which colour does NOT change for gender?',opts:['rojo/roja','azul/azula','verde/verda','naranja/naranja'],correct:3,tip:'Some colours are invariable: naranja, rosa, lila, beige, turquesa.'},
+{type:'mc',badge:'gram',rule:'ser vs estar - wrong',q:'Which sentence is WRONG?',opts:['El cielo esta azul.','Mi hermana es simpatica.','Estoy de Mexico.','La pared es blanca.'],correct:2,tip:'Estoy de Mexico is wrong. Use SER for origin: Soy de Mexico.'},
+{type:'mc',badge:'voc',rule:'Skin description',q:'Tiene la piel morena means:',opts:['She has fair skin','She has freckles','She has dark/tan skin','She has red hair'],correct:2,tip:'moreno/morena=dark-skinned, claro/clara=light-skinned'},
+{type:'fill',badge:'voc',rule:'Colour - red',q:'Red in Spanish is ___.',blank:'rojo',hint:'r _ _ o',tip:'rojo(red). Feminine: roja. Plural: rojos/rojas.'},
+{type:'fill',badge:'gram',rule:'ser - description',q:'Mi hermano ___ muy alto.',blank:'es',hint:'ser - el',tip:'SER for physical descriptions. el goes with es'},
+{type:'fill',badge:'gram',rule:'Adjective - feminine',q:'La casa es ___. (white)',blank:'blanca',hint:'blanco goes to feminine: blanc___',tip:'blanco(masc.) goes to blanca(fem.). Houses are feminine: la casa.'},
+{type:'fill',badge:'gram',rule:'estar - state',q:'Estoy ___ hoy. (tired)',blank:'cansado',hint:'tired = ___',tip:'ESTAR for temporary states.'},
+{type:'fill',badge:'voc',rule:'Physical - height',q:'Lo opuesto de alto es ___.',blank:'bajo',hint:'short = ___',tip:'alto(tall) vs bajo(short), gordo(fat) vs delgado(thin)'},
+{type:'fill',badge:'gram',rule:'estar - location',q:'El libro ___ en la mesa.',blank:'esta',hint:'estar - el',tip:'ESTAR for location of specific things. el goes with esta'},
+{type:'fill',badge:'voc',rule:'Colour - green',q:'Green in Spanish is ___.',blank:'verde',hint:'v _ _ _ e',tip:'verde is the same for masculine and feminine!'},
+{type:'fill',badge:'gram',rule:'ser - colour of object',q:'Mi coche ___ azul.',blank:'es',hint:'ser - el',tip:'SER for colour of objects.'},
+{type:'fill',badge:'voc',rule:'Body - eyes',q:'Sus ojos son ___. (brown, Mexico)',blank:'cafes',hint:'brown eyes in Mexico = ___',tip:'In Mexico: ojos cafes=brown eyes. Spain uses ojos marrones.'},
+{type:'fill',badge:'gram',rule:'estar - feeling',q:'¿Cómo ___? (How are you?)',blank:'estas',hint:'estar - tu',tip:'tu goes with estas. Cómo estas? = How are you?'},
+{type:'fill',badge:'voc',rule:'Hair colour',q:'Tiene el pelo ___. (black)',blank:'negro',hint:'black = ___',tip:'negro(black) rubio(blonde) castano(brown) cañoso(grey)'},
+{type:'fill',badge:'gram',rule:'Adjective - plural masc.',q:'Los coches son ___. (red)',blank:'rojos',hint:'rojo goes to masculine plural',tip:'rojo goes to rojos (masc. pl.). Red cars = coches rojos (adjective AFTER noun).'},
+{type:'fill',badge:'gram',rule:'ser - material',q:'La botella es ___ plastico.',blank:'de',hint:'made of = ___ material',tip:'Ser de + material. es de plastico/madera/metal/vidrio'},
+{type:'fill',badge:'voc',rule:'Colour - yellow',q:'Yellow in Spanish is ___.',blank:'amarillo',hint:'a _ _ _ _ _ _ o',tip:'amarillo(yellow). Feminine: amarilla.'},
+{type:'ord',badge:'gram',rule:'Noun + adjective',q:'Order: I have a red car.',words:['rojo.','un','Tengo','coche'],sentence:'Tengo un coche rojo.',tip:'Noun + adjective in Spanish: coche rojo (NOT rojo coche like English).'},
+{type:'ord',badge:'gram',rule:'ser + nationality',q:'Order: Pablo is Mexican and he is tall.',words:['es','y','mexicano','Pablo','alto.','es'],sentence:'Pablo es mexicano y es alto.',tip:'Both nationality and physical traits use SER.'},
+{type:'ord',badge:'gram',rule:'estar - state',q:'Order: My sister is very tired today.',words:['muy','hoy.','hermana','Mi','esta','cansada'],sentence:'Mi hermana esta muy cansada hoy.',tip:'ESTAR + cansada (temporary state). cansada=feminine.'},
+{type:'ord',badge:'voc',rule:'Physical description',q:'Order: He is tall and has brown eyes.',words:['ojos','alto','y','tiene','Es','cafes.'],sentence:'Es alto y tiene ojos cafes.',tip:'ser for height. tener for eye/hair colour.'},
+{type:'ord',badge:'gram',rule:'Adjective - plural',q:'Order: The blue dresses are beautiful.',words:['bonitos.','vestidos','Los','son','azules'],sentence:'Los vestidos azules son bonitos.',tip:'vestidos=masculine plural goes with los vestidos azules son bonitos.'},
+{type:'ord',badge:'gram',rule:'estar + ser',q:'Order: The white house is on this street.',words:['en','La','blanca','esta','calle.','casa','esta'],sentence:'La casa blanca esta en esta calle.',tip:'SER for colour (casa blanca). ESTAR for location (esta en esta calle).'},
+{type:'ord',badge:'voc',rule:'Hair description',q:'Order: She has long blonde hair.',words:['largo','pelo','rubio','Tiene','el','y.'],sentence:'Tiene el pelo largo y rubio.',tip:'tener + el + body part + adjective(s).'},
+{type:'ord',badge:'gram',rule:'estar - temporary',q:'Order: The coffee is hot. (temporary)',words:['caliente.','esta','El','cafe'],sentence:'El cafe esta caliente.',tip:'ESTAR for temporary states/conditions. Hot coffee is temporary.'},
+{type:'ord',badge:'voc',rule:'Describing appearance',q:'Order: My cousin is short and thin.',words:['delgada.','baja','Mi','es','y','prima'],sentence:'Mi prima es baja y delgada.',tip:'prima=feminine goes with baja y delgada. SER for physical traits.'},
+{type:'ord',badge:'gram',rule:'Full description',q:'Order: She is tall, has black hair and green eyes.',words:['tiene','alta,','ojos','pelo','verdes.','Es','negro','y'],sentence:'Es alta, tiene pelo negro y ojos verdes.',tip:'SER for height. TENER for hair/eye colour.'}
+]},
+{id:'food',icon:'&#127869;',name:'Food & Meals',sub:'Comidas - gustar - articulos - restaurante',color:'#ff6b6b',
+tags:[['voc','Food'],['gram','gustar'],['gram','Articles']],
+exercises:[
+{type:'mc',badge:'voc',rule:'Food vocabulary',q:'What is la leche?',opts:['bread','milk','meat','fish'],correct:1,tip:'el pan(bread) la leche(milk) la carne(meat) el pescado(fish) el arroz(rice) el huevo(egg)'},
+{type:'mc',badge:'gram',rule:'gustar - singular',q:'Complete: A mi ___ el cafe.',opts:['gusto','gustas','gusta','gustamos'],correct:2,tip:'gustar: me gusta / te gusta / le gusta / nos gusta / les gusta'},
+{type:'mc',badge:'gram',rule:'gustar - plural',q:'I like tacos uses:',opts:['Me gusta los tacos.','Me gustan los tacos.','Me gusto los tacos.','Me gustan los taco.'],correct:1,tip:'gustan when what you like is PLURAL. gusta=singular / gustan=plural'},
+{type:'mc',badge:'gram',rule:'Definite articles',q:'The correct article for agua is:',opts:['la agua','el agua','un agua','los agua'],correct:1,tip:'Agua is feminine but uses el to avoid two a sounds. El agua, las aguas.'},
+{type:'mc',badge:'gram',rule:'Indefinite articles',q:'I want a coffee in Spanish:',opts:['Quiero el cafe.','Quiero cafe.','Quiero un cafe.','Quiero una cafe.'],correct:2,tip:'un(masc.) una(fem.) = a/an. cafe=masculine goes with un cafe'},
+{type:'mc',badge:'voc',rule:'Meals of the day',q:'What is the midday meal in Mexico?',opts:['el desayuno','la merienda','la cena','la comida'],correct:3,tip:'el desayuno(breakfast) la comida(lunch) la merienda(snack) la cena(dinner)'},
+{type:'mc',badge:'gram',rule:'gustar - negative',q:'I do not like spicy food:',opts:['No me gusta el picante.','No me gustan el picante.','No me gusta los picante.','No me gusto el picante.'],correct:0,tip:'el picante=singular goes with no me gusta. Add no before me.'},
+{type:'mc',badge:'gram',rule:'Articles - plural',q:'The plural of un tomate is:',opts:['unas tomates','un tomates','unos tomates','los tomates'],correct:2,tip:'un goes to unos / una goes to unas (indefinite plural).'},
+{type:'mc',badge:'voc',rule:'Mexican food',q:'What is el elote?',opts:['potato','corn on the cob','bean','chili'],correct:1,tip:'el elote(corn) el frijol(bean) el chile(chili) la papa(potato) - Mexican Spanish vocabulary'},
+{type:'mc',badge:'gram',rule:'gustar - te',q:'Do you like salad? uses:',opts:['Te gusta la ensalada?','Me gusta la ensalada?','Le gusta la ensalada?','Gusta la ensalada?'],correct:0,tip:'te gusta = you like (informal tu). me gusta = I like. le gusta = he/she/you(formal) likes.'},
+{type:'mc',badge:'voc',rule:'Drinks',q:'What is el jugo?',opts:['coffee','tea','juice','water'],correct:2,tip:'In Mexico: el jugo=juice (Spain: el zumo). el cafe(coffee) el te(tea) el agua(water)'},
+{type:'mc',badge:'gram',rule:'Articles - gender',q:'Which is correct?',opts:['el problema / la problema','el mano / la mano','el pan / la pan','el leche / la leche'],correct:0,tip:'Problema is masculine (Greek origin): el problema. la mano is feminine despite -o ending!'},
+{type:'mc',badge:'voc',rule:'Restaurant phrase',q:'Me trae la cuenta? means:',opts:['Can I see the menu?','Can you bring the bill?','Is service included?','What do you recommend?'],correct:1,tip:'traer=to bring. Me trae = bring me. la cuenta=the bill.'},
+{type:'mc',badge:'gram',rule:'gustar - les',q:'They like tacos uses:',opts:['Les gustan los tacos.','Les gusta los tacos.','Me gustan los tacos.','Les gustan los taco.'],correct:0,tip:'les gusta/gustan = they like. tacos=plural goes with gustan'},
+{type:'mc',badge:'voc',rule:'Cooking verbs',q:'What does hervir mean?',opts:['to fry','to bake','to boil','to grill'],correct:2,tip:'hervir(boil) freir(fry) hornear(bake) asar(grill) mezclar(mix)'},
+{type:'mc',badge:'gram',rule:'Articles - no article',q:'After ser + profession, the article is:',opts:['always used','never used','optional','only with feminine'],correct:1,tip:'Soy estudiante (NOT soy un/una estudiante). No article after ser+profession.'},
+{type:'mc',badge:'gram',rule:'gustar - encantar',q:'I love chocolate uses:',opts:['Me gusta el chocolate.','Me gustan el chocolate.','Me encanta el chocolate.','Me encantan el chocolates.'],correct:2,tip:'Encantar = to love (things). Works exactly like gustar.'},
+{type:'mc',badge:'voc',rule:'Food - quantities',q:'Una docena is:',opts:['a half','a dozen (12)','a quarter','a hundred'],correct:1,tip:'una docena=a dozen(12) un litro=a litre un kilo=a kilo medio kilo=half a kilo'},
+{type:'mc',badge:'gram',rule:'Articles - general',q:'When expressing likes about food in general, Spanish uses:',opts:['No article: Me gusta cafe.','Definite: Me gusta el cafe.','Indefinite: Me gusta un cafe.','Plural: Me gustan cafes.'],correct:1,tip:'Use definite article when expressing likes/dislikes: Me gusta el cafe (coffee in general).'},
+{type:'mc',badge:'voc',rule:'Food - flavours',q:'What does picante mean?',opts:['sweet','sour','spicy','salty'],correct:2,tip:'picante=spicy, dulce=sweet, salado=salty, amargo=bitter, acido=sour'},
+{type:'fill',badge:'gram',rule:'gustar - yo',q:'Me ___ mucho la fruta.',blank:'gusta',hint:'gustar - la fruta (singular)',tip:'me gusta(singular) / me gustan(plural). la fruta=singular goes with gusta'},
+{type:'fill',badge:'gram',rule:'Articles - masculine',q:'Quiero ___ vaso de agua.',blank:'un',hint:'a glass = ___ vaso',tip:'vaso=masculine goes with un vaso.'},
+{type:'fill',badge:'voc',rule:'Food - tacos',q:'Me gustan mucho los ___.',blank:'tacos',hint:'taco goes to plural',tip:'taco goes to tacos. In Mexico tacos are everywhere!'},
+{type:'fill',badge:'gram',rule:'gustar - negative',q:'No ___ gusta el brocoli.',blank:'me',hint:'I do not like = no ___ gusta',tip:'No me gusta = I do not like. me/te/le/nos/les + gusta/gustan'},
+{type:'fill',badge:'voc',rule:'Meal - breakfast',q:'Desayuno ___ y jugo. (eggs)',blank:'huevos',hint:'eggs = ___',tip:'huevo=egg, huevos=eggs. Very common Mexican breakfast!'},
+{type:'fill',badge:'gram',rule:'Articles - feminine',q:'Quiero ___ ensalada.',blank:'una',hint:'a salad = ___ ensalada',tip:'ensalada=feminine goes with una ensalada'},
+{type:'fill',badge:'gram',rule:'gustar - plural',q:'Me ___ las enchiladas.',blank:'gustan',hint:'gustar - enchiladas (plural)',tip:'enchiladas=plural goes with me gustan'},
+{type:'fill',badge:'voc',rule:'Drink - Mexico',q:'En Mexico, el ___ de naranja es muy popular.',blank:'jugo',hint:'juice (Mexican Spanish) = ___',tip:'jugo=juice in Mexico. In Spain it is zumo.'},
+{type:'fill',badge:'gram',rule:'gustar - te',q:'Te ___ el chile?',blank:'gusta',hint:'gustar - tu - te ___',tip:'te gusta=you like (singular thing). te gustan=you like (plural things)'},
+{type:'fill',badge:'voc',rule:'Restaurant - bill',q:'La ___ por favor. (the bill)',blank:'cuenta',hint:'bill = la ___',tip:'la cuenta=the bill. Me trae la cuenta? = Can you bring the bill?'},
+{type:'fill',badge:'gram',rule:'encantar - yo',q:'Me ___ el chocolate.',blank:'encanta',hint:'to love (thing) = me ___',tip:'me encanta(singular) / me encantan(plural). Stronger than me gusta.'},
+{type:'fill',badge:'voc',rule:'Food - staple',q:'En Mexico, el ___ es basico en todas las comidas.',blank:'frijol',hint:'bean (Mexican Spanish) = ___',tip:'el frijol(bean) is a staple of Mexican cuisine. Plural: los frijoles.'},
+{type:'fill',badge:'gram',rule:'Articles - definite plural',q:'___ tacos de la taqueria son deliciosos.',blank:'Los',hint:'The (masc. pl.) = ___',tip:'los=the (masculine plural). el goes to los, la goes to las'},
+{type:'fill',badge:'gram',rule:'gustar - les',q:'A ellos les ___ la comida mexicana.',blank:'gusta',hint:'gustar - la comida (singular)',tip:'a ellos les gusta(singular) / les gustan(plural)'},
+{type:'fill',badge:'voc',rule:'Meal - lunch',q:'En Mexico la comida principal del dia es la ___.',blank:'comida',hint:'the main meal in Mexico = la ___',tip:'la comida=lunch/main meal in Mexico. Eaten around 2-3pm.'},
+{type:'ord',badge:'gram',rule:'gustar structure',q:'Order: She likes vegetables.',words:['gustan','A','las','ella','verduras.','le'],sentence:'A ella le gustan las verduras.',tip:'A + person + le/les + gusta/gustan + thing. verduras=plural goes with gustan'},
+{type:'ord',badge:'voc',rule:'Ordering food',q:'Order: For me, a salad please.',words:['ensalada,','Para','favor.','mi,','una','por'],sentence:'Para mi, una ensalada, por favor.',tip:'Para mi=for me. por favor=please.'},
+{type:'ord',badge:'gram',rule:'gustar - negative',q:'Order: I do not like onion.',words:['la','me','No','cebolla.','gusta'],sentence:'No me gusta la cebolla.',tip:'No + me + gusta/gustan + article + food.'},
+{type:'ord',badge:'gram',rule:'encantar',q:'Order: We love Mexican food.',words:['encanta','la','Nos','mexicana.','comida'],sentence:'Nos encanta la comida mexicana.',tip:'nos encanta=we love. la comida mexicana=singular goes with encanta'},
+{type:'ord',badge:'voc',rule:'Meal times',q:'Order: I have breakfast at eight.',words:['las','Desayuno','a','ocho.'],sentence:'Desayuno a las ocho.',tip:'desayuno=I have breakfast. a las + time'},
+{type:'ord',badge:'gram',rule:'Articles - specific',q:'Order: The restaurant on the corner is very good.',words:['esquina','El','la','restaurante','muy','de','es','bueno.'],sentence:'El restaurante de la esquina es muy bueno.',tip:'el restaurante=the restaurant(masc.). de la esquina=on the corner.'},
+{type:'ord',badge:'gram',rule:'gustar - question',q:'Order: Do you like spicy food?',words:['el','Te','picante?','gusta'],sentence:'Te gusta el picante?',tip:'te gusta=you like. el picante=spicy food (singular goes with gusta)'},
+{type:'ord',badge:'voc',rule:'Food preferences',q:'Order: I prefer chicken to beef.',words:['carne.','el','la','pollo','Prefiero','a'],sentence:'Prefiero el pollo a la carne.',tip:'preferir=to prefer, el pollo=chicken, la carne=beef/meat'},
+{type:'ord',badge:'gram',rule:'encantar - plural',q:'Order: They love tacos and enchiladas.',words:['encantan','los','Les','tacos','enchiladas.','y','las'],sentence:'Les encantan los tacos y las enchiladas.',tip:'tacos y enchiladas=plural goes with les encantan'},
+{type:'ord',badge:'voc',rule:'Restaurant request',q:'Order: Can you bring me the menu, please?',words:['la','Me','por','carta,','trae','favor?'],sentence:'Me trae la carta, por favor?',tip:'Me trae...?=Can you bring me...? la carta=the menu'}
+]},
+
+{id:'jobs',icon:'&#128188;',name:'Jobs & Professions',sub:'Profesiones - ser - trabajar - interrogativos',color:'#74c0fc',
+tags:[['voc','Jobs'],['gram','ser - no article'],['gram','Interrogatives']],
+exercises:[
+{type:'mc',badge:'voc',rule:'Professions vocabulary',q:'What is médico/médica?',opts:['teacher','nurse','doctor','lawyer'],correct:2,tip:'médico(doctor) maestro/profesor(teacher) enfermero(nurse) abogado(lawyer) cocinero(chef)'},
+{type:'mc',badge:'gram',rule:'ser + profession - no article',q:'Which sentence is correct?',opts:['Ella es una profesora.','Ella es profesora.','Ella esta profesora.','Ella tiene profesora.'],correct:1,tip:'KEY RULE: No article after SER + profession. Soy maestro (NOT soy un maestro).'},
+{type:'mc',badge:'gram',rule:'Interrogative - job',q:'What do you do for a living? in Spanish:',opts:['Que eres?','¿Cómo trabajas?','A que te dedicas?','¿Dónde trabajas?'],correct:2,tip:'A que te dedicas? is the most natural way to ask about work in Mexico.'},
+{type:'mc',badge:'gram',rule:'estar - job location',q:'The office is on the 3rd floor uses:',opts:['La oficina es en el tercer piso.','La oficina esta en el tercer piso.','La oficina hay en el tercer piso.','La oficina tiene en el tercer piso.'],correct:1,tip:'ESTAR for location of things and people.'},
+{type:'mc',badge:'voc',rule:'Work schedule',q:'Trabajo a tiempo parcial means:',opts:['I work full-time','I work part-time','I work at night','I work from home'],correct:1,tip:'a tiempo completo(full-time) a tiempo parcial(part-time) desde casa(from home)'},
+{type:'mc',badge:'gram',rule:'Profession - gender',q:'The feminine form of cocinero is:',opts:['cocinerina','cocineria','cocinera','cocineria'],correct:2,tip:'Most -o/-a professions: cocinero goes to cocinera, enfermero goes to enfermera'},
+{type:'mc',badge:'gram',rule:'Interrogative - where',q:'Where do you work? in Spanish:',opts:['Cuando trabajas?','¿Cómo trabajas?','¿Dónde trabajas?','Por que trabajas?'],correct:2,tip:'Dónde?=Where? Cuando?=When? Cómo?=How? Por que?=Why?'},
+{type:'mc',badge:'voc',rule:'Professions - building',q:'What does an arquitecto do?',opts:['designs buildings','treats patients','teaches students','defends in court'],correct:0,tip:'arquitecto(architect) médico(doctor) maestro(teacher) abogado(lawyer)'},
+{type:'mc',badge:'gram',rule:'trabajar - ella',q:'Complete: Ella ___ en un hospital.',opts:['trabajo','trabajas','trabaja','trabajamos'],correct:2,tip:'trabajar: trabajo/trabajas/trabaja/trabajamos/trabajan'},
+{type:'mc',badge:'voc',rule:'Work verb - ganar',q:'What does ganar mean in a work context?',opts:['to spend','to earn/win','to lose','to pay'],correct:1,tip:'ganar=to earn/win, pagar=to pay, cobrar=to charge, ahorrar=to save'},
+{type:'mc',badge:'gram',rule:'Profession - invariable',q:'Which profession does NOT change for gender?',opts:['maestro/maestra','médico/médica','cantante/cantante','cocinero/cocinera'],correct:2,tip:'Some professions are invariable: el/la cantante, el/la estudiante, el/la periodista'},
+{type:'mc',badge:'voc',rule:'Workplace',q:'Where does a maestro work?',opts:['en el hospital','en el juzgado','en la escuela','en el restaurante'],correct:2,tip:'maestro goes to escuela, médico goes to hospital, abogado goes to juzgado'},
+{type:'mc',badge:'gram',rule:'ser - two professions',q:'She is a doctor and a teacher uses:',opts:['Ella es médica y maestra.','Ella es una médica y una maestra.','Ella esta médica y maestra.','Ella es médica y es una maestra.'],correct:0,tip:'No articles with professions after SER. es médica y maestra (both without articles)'},
+{type:'mc',badge:'voc',rule:'Jobs - technology',q:'What is a programador/a?',opts:['architect','programmer','designer','engineer'],correct:1,tip:'programador(programmer) diseñador(designer) ingeniero(engineer) técnico(technician)'},
+{type:'mc',badge:'gram',rule:'Interrogative - cuánto',q:'How much do you earn? in Spanish:',opts:['¿Dónde ganas?','¿Cómo ganas?','¿Cuánto ganas?','Que ganas?'],correct:2,tip:'¿Cuánto ganas? = How much do you earn?'},
+{type:'mc',badge:'voc',rule:'Job benefits',q:'Vacaciones pagadas means:',opts:['sick leave','paid holidays','overtime','health insurance'],correct:1,tip:'vacaciones pagadas(paid holidays) baja por enfermedad(sick leave) horas extra(overtime)'},
+{type:'mc',badge:'gram',rule:'trabajar - nosotros',q:'Complete: Nosotros ___ juntos.',opts:['trabajo','trabaja','trabajamos','trabajan'],correct:2,tip:'nosotros goes with trabajamos (-amos ending for -ar verbs)'},
+{type:'mc',badge:'voc',rule:'Professional titles Mexico',q:'In Mexico, licenciado/a refers to:',opts:['a médical doctor','someone with a university degree','a manual worker','a government official'],correct:1,tip:'Licenciado/a (Lic.) is used in Mexico for anyone with a university degree.'},
+{type:'mc',badge:'gram',rule:'Interrogative - que trabajo',q:'What is your job? using Que:',opts:['Que trabajas?','¿Qué trabajo tienes?','Que eres?','Que haces en el trabajo?'],correct:1,tip:'¿Qué trabajo tienes? = What job do you have?'},
+{type:'mc',badge:'gram',rule:'ser - profession + origin',q:'Which is correct?',opts:['Soy un maestro y soy de Jalisco.','Soy maestro y soy de Jalisco.','Estoy maestro y soy de Jalisco.','Soy maestro y estoy de Jalisco.'],correct:1,tip:'SER for both profession (no article!) and origin.'},
+{type:'fill',badge:'gram',rule:'trabajar - yo',q:'Yo ___ en una escuela.',blank:'trabajo',hint:'trabajar - yo',tip:'yo goes with trabajo (-o ending for yo in -ar verbs)'},
+{type:'fill',badge:'gram',rule:'Profession - no article',q:'Mi madre es ___ en el hospital.',blank:'enfermera',hint:'nurse (fem.) = ___',tip:'No article! Es enfermera (not es una enfermera).'},
+{type:'fill',badge:'gram',rule:'Interrogative - dónde',q:'___ trabajas? (Where do you work?)',blank:'Dónde',hint:'Where = ___?',tip:'Dónde?=Where? Cuando?=When? Cómo?=How?'},
+{type:'fill',badge:'voc',rule:'Profession',q:'El ___ defiende a sus clientes en el juzgado.',blank:'abogado',hint:'lawyer = ___',tip:'abogado/abogada=lawyer.'},
+{type:'fill',badge:'gram',rule:'trabajar - ella',q:'Mi hermana ___ desde casa.',blank:'trabaja',hint:'trabajar - ella',tip:'el/ella/usted goes with trabaja'},
+{type:'fill',badge:'gram',rule:'ser - profession',q:'A que te dedicas? - ___ programador.',blank:'Soy',hint:'I am = ___',tip:'Soy + profession (no article).'},
+{type:'fill',badge:'voc',rule:'Work - schedule',q:'Trabajo ___ tiempo completo.',blank:'a',hint:'full-time = a tiempo ___',tip:'a tiempo completo=full-time, a tiempo parcial=part-time'},
+{type:'fill',badge:'gram',rule:'Interrogative - cuando',q:'___ entras al trabajo?',blank:'Cuando',hint:'When = ___?',tip:'Cuando?=When? Used for asking about time/schedule.'},
+{type:'fill',badge:'voc',rule:'Profession - fem.',q:'La ___ ensena matematicas.',blank:'maestra',hint:'teacher (fem.) = ___',tip:'maestro(m) goes to maestra(f). In Mexico maestra is very common.'},
+{type:'fill',badge:'gram',rule:'trabajar - ellos',q:'Mis padres ___ mucho.',blank:'trabajan',hint:'trabajar - ellos',tip:'ellos/ellas/ustedes goes with trabajan'},
+{type:'fill',badge:'voc',rule:'Work verb',q:'¿Cuánto ___ en ese trabajo?',blank:'ganas',hint:'to earn - tu ___',tip:'ganar=to earn. Cuánto ganas?=How much do you earn?'},
+{type:'fill',badge:'gram',rule:'Profession - invariable',q:'Ella es ___ de noticias. (journalist)',blank:'periodista',hint:'journalist = ___',tip:'periodista is invariable: el periodista / la periodista'},
+{type:'fill',badge:'gram',rule:'trabajar - nosotros',q:'Nosotros ___ en el mismo edificio.',blank:'trabajamos',hint:'trabajar - nosotros',tip:'nosotros goes with trabajamos (-amos)'},
+{type:'fill',badge:'voc',rule:'Workplace',q:'El médico trabaja en el ___.',blank:'hospital',hint:'hospital = ___',tip:'médico goes to hospital, maestro goes to escuela, cocinero goes to restaurante'},
+{type:'fill',badge:'gram',rule:'ser + trabajar',q:'Soy enfermero y ___ en el IMSS.',blank:'trabajo',hint:'trabajar - yo',tip:'SER for profession. TRABAJAR for the action of working. yo goes with trabajo'},
+{type:'ord',badge:'gram',rule:'Job description',q:'Order: I work in an office.',words:['una','Trabajo','en','oficina.'],sentence:'Trabajo en una oficina.',tip:'trabajar=to work, en=in, una oficina=an office (feminine goes with una)'},
+{type:'ord',badge:'gram',rule:'Profession + location',q:'Order: She is a nurse and works in a hospital.',words:['un','y','enfermera','trabaja','Es','en','hospital.'],sentence:'Es enfermera y trabaja en un hospital.',tip:'No article after es+profession. un hospital (masc. goes with un, not una)'},
+{type:'ord',badge:'gram',rule:'Question about job',q:'Order: What do you do for a living?',words:['te','dedicas?','A','que'],sentence:'A que te dedicas?',tip:'A que te dedicas? The most natural job question in Mexican Spanish.'},
+{type:'ord',badge:'voc',rule:'Work schedule',q:'Order: I work from Monday to Friday.',words:['viernes.','a','Trabajo','lunes'],sentence:'Trabajo lunes a viernes.',tip:'lunes a viernes = Monday to Friday'},
+{type:'ord',badge:'gram',rule:'Full job intro',q:'Order: I am a doctor and I work in a clinic.',words:['una','trabajo','médico','Soy','clínica.','y','en'],sentence:'Soy médico y trabajo en una clínica.',tip:'Soy médico (no article). trabajo en una clínica (una because clínica is feminine).'},
+{type:'ord',badge:'gram',rule:'Asking where',q:'Order: Where do your parents work?',words:['tus','trabajan','Dónde','padres?'],sentence:'¿Dónde trabajan tus padres?',tip:'¿Dónde trabajan...? tus padres=your parents (plural possessive goes with tus)'},
+{type:'ord',badge:'voc',rule:'Describing job',q:'Order: My job is very interesting.',words:['interesante.','trabajo','muy','Mi','es'],sentence:'Mi trabajo es muy interesante.',tip:'mi trabajo=my job, es=is, muy=very, interesante=interesting'},
+{type:'ord',badge:'gram',rule:'Profession - feminine',q:'Order: She is a lawyer and works from home.',words:['abogada','trabaja','Es','desde','y','casa.'],sentence:'Es abogada y trabaja desde casa.',tip:'abogada (feminine, no article). trabaja desde casa=works from home'},
+{type:'ord',badge:'gram',rule:'Interrogative - earnings',q:'Order: How much do you earn per month?',words:['mes?','ganas','Cuánto','al'],sentence:'¿Cuánto ganas al mes?',tip:'al mes=per month. al ano=per year. a la semana=per week'},
+{type:'ord',badge:'gram',rule:'Two jobs',q:'Order: By day I am a teacher and at night I am a musician.',words:['soy','soy','de','noche','dia','maestro','músico.','y','De'],sentence:'De dia soy maestro y de noche soy músico.',tip:'de dia=during the day, de noche=at night. No article with professions after soy.'}
+]},
+
+{id:'home',icon:'&#127968;',name:'Home & Objects',sub:'La casa - hay - estar - preposiciones',color:'#51cf66',
+tags:[['voc','Home'],['gram','hay/estar'],['gram','Prepositions']],
+exercises:[
+{type:'mc',badge:'voc',rule:'Rooms of the house',q:'What is la cocina?',opts:['bedroom','bathroom','living room','kitchen'],correct:3,tip:'el cuarto/dormitorio(bedroom) el bano(bathroom) la sala(living room in Mexico) la cocina(kitchen)'},
+{type:'mc',badge:'gram',rule:'hay vs estar',q:'To say There is a table use:',opts:['La mesa esta.','Hay una mesa.','La mesa hay.','Esta una mesa.'],correct:1,tip:'Hay=there is/are (existence). Esta/estan=is/are located (specific things).'},
+{type:'mc',badge:'gram',rule:'estar - location',q:'The bathroom is on the right uses:',opts:['El bano es a la derecha.','El bano hay a la derecha.','El bano esta a la derecha.','El bano tiene a la derecha.'],correct:2,tip:'ESTAR for location: Dónde esta el bano? Esta a la derecha.'},
+{type:'mc',badge:'gram',rule:'hay - plural',q:'There are three bedrooms in Spanish:',opts:['Hay tres cuartos.','Estan tres cuartos.','Hay tres cuarto.','Son tres cuartos.'],correct:0,tip:'Hay does NOT change for singular/plural: hay una silla / hay dos sillas.'},
+{type:'mc',badge:'voc',rule:'Furniture vocabulary',q:'What is el refrigerador?',opts:['sofa','wardrobe','fridge','washing machine'],correct:2,tip:'el sofa(sofa) el ropero(wardrobe in Mexico) el refrigerador(fridge) la lavadora(washing machine)'},
+{type:'mc',badge:'gram',rule:'estar vs hay - specific',q:'Where is my phone? uses:',opts:['¿Dónde hay mi celular?','¿Dónde esta mi celular?','¿Dónde es mi celular?','Hay mi celular?'],correct:1,tip:'ESTAR for specific known things. HAY for general existence. In Mexico: celular=mobile phone.'},
+{type:'mc',badge:'voc',rule:'Prepositions - location',q:'Al lado de means:',opts:['in front of','behind','next to','under'],correct:2,tip:'al lado de(next to) detras de(behind) delante de(in front of) debajo de(under) encima de(on top of)'},
+{type:'mc',badge:'gram',rule:'hay - negation',q:'There is no lift here:',opts:['No esta elevador aqui.','No hay elevador aqui.','El elevador no hay aqui.','No es elevador aqui.'],correct:1,tip:'No hay=there is not/are not. In Mexico: elevador=lift/elevator'},
+{type:'mc',badge:'voc',rule:'Home - Mexican vocab',q:'In Mexico, the living room is called:',opts:['el cuarto','la sala','el comedor','el pasillo'],correct:1,tip:'In Mexico: la sala=living room. el comedor=dining room, el pasillo=hallway'},
+{type:'mc',badge:'gram',rule:'estar - plural',q:'The books are on the table uses:',opts:['Los libros hay en la mesa.','Los libros esta en la mesa.','Los libros estan en la mesa.','Los libros son en la mesa.'],correct:2,tip:'plural goes with estan (not esta). Los libros estan en la mesa.'},
+{type:'mc',badge:'voc',rule:'House objects',q:'What is la llave?',opts:['window','door','key','lock'],correct:2,tip:'la llave(key) la puerta(door) la ventana(window) el candado(padlock)'},
+{type:'mc',badge:'gram',rule:'Preposition - debajo de',q:'The cat is under the bed uses:',opts:['El gato esta en la cama.','El gato esta encima de la cama.','El gato esta debajo de la cama.','El gato esta detras de la cama.'],correct:2,tip:'debajo de=under, encima de=on top of, al lado de=next to'},
+{type:'mc',badge:'voc',rule:'Household tasks',q:'What does barrer mean?',opts:['to wash dishes','to mop','to sweep','to vacuum'],correct:2,tip:'barrer(sweep) trapear(mop in Mexico) lavar los platos(wash dishes) pasar la aspiradora(vacuum)'},
+{type:'mc',badge:'gram',rule:'hay - question',q:'Is there a pharmacy nearby? uses:',opts:['Esta una farmacia cerca?','Hay una farmacia cerca?','Es una farmacia cerca?','Tiene una farmacia cerca?'],correct:1,tip:'Hay + indefinite article + noun? = Is there a...?'},
+{type:'mc',badge:'voc',rule:'Floors of a building',q:'The ground floor in Mexico is called:',opts:['el primer piso','el piso uno','la planta baja','el piso cero'],correct:2,tip:'In Mexico: la planta baja=ground floor, el primer piso=1st floor'},
+{type:'mc',badge:'gram',rule:'estar - I am home',q:'I am at home in Spanish:',opts:['Soy en casa.','Hay en casa.','Estoy en casa.','Tengo en casa.'],correct:2,tip:'ESTAR for location of people: estoy en casa / estas en la escuela / esta en el trabajo'},
+{type:'mc',badge:'voc',rule:'Appliances',q:'What is el microondas?',opts:['dishwasher','microwave','blender','toaster'],correct:1,tip:'el microondas(microwave) la licuadora(blender in Mexico) la tostadora(toaster)'},
+{type:'mc',badge:'gram',rule:'hay - amount',q:'There are a lot of people in Spanish:',opts:['Estan mucha gente.','Hay mucha gente.','Es mucha gente.','Tienen mucha gente.'],correct:1,tip:'Hay mucha/mucho/muchos/muchas + noun for quantities that exist.'},
+{type:'mc',badge:'voc',rule:'Parts of house - outside',q:'What is el jardín?',opts:['garage','terrace','garden','roof'],correct:2,tip:'el jardín(garden) la terraza(terrace) el garaje(garage) el techo/azotea(roof)'},
+{type:'mc',badge:'gram',rule:'estar + enfrente de',q:'The supermarket is in front of the park:',opts:['El super esta detras del parque.','El super esta encima del parque.','El super esta al lado del parque.','El super esta enfrente del parque.'],correct:3,tip:'enfrente de=in front of/opposite. Note: de+el=del'},
+{type:'fill',badge:'gram',rule:'hay - existence',q:'En mi casa ___ tres cuartos.',blank:'hay',hint:'there are = ___',tip:'hay for existence/quantity'},
+{type:'fill',badge:'gram',rule:'estar - location',q:'El bano ___ al final del pasillo.',blank:'esta',hint:'estar - el',tip:'ESTAR for location. el goes with esta'},
+{type:'fill',badge:'voc',rule:'Room - living room',q:'Veo la television en la ___.',blank:'sala',hint:'living room (Mexico) = la ___',tip:'la sala=living room in Mexico.'},
+{type:'fill',badge:'gram',rule:'estar - plural',q:'Las llaves ___ en la mesa.',blank:'estan',hint:'estar - plural',tip:'plural goes with estan. las llaves (plural)'},
+{type:'fill',badge:'voc',rule:'Preposition - on top',q:'El gato esta ___ de la silla.',blank:'encima',hint:'on top = ___ de',tip:'encima de=on top of, debajo de=under, al lado de=next to'},
+{type:'fill',badge:'gram',rule:'hay - negation',q:'No ___ agua caliente.',blank:'hay',hint:'there is no = no ___',tip:'no hay=there is not/there are not.'},
+{type:'fill',badge:'voc',rule:'Appliance - Mexico',q:'Pon la leche en el ___.',blank:'refrigerador',hint:'fridge (Mexico) = el ___',tip:'el refrigerador=fridge in Mexico.'},
+{type:'fill',badge:'gram',rule:'estar - yo',q:'Estoy ___ mi cuarto.',blank:'en',hint:'in = ___',tip:'en is the most common preposition for location.'},
+{type:'fill',badge:'voc',rule:'Household task',q:'Voy a ___ el piso. (sweep)',blank:'barrer',hint:'to sweep = ___',tip:'barrer=to sweep, trapear=to mop'},
+{type:'fill',badge:'gram',rule:'hay - question',q:'___ un banco cerca de aqui?',blank:'Hay',hint:'Is there = ___',tip:'Hay + noun? = Is there / Are there?'},
+{type:'fill',badge:'voc',rule:'Preposition - behind',q:'El coche esta ___ de la casa.',blank:'detras',hint:'behind = ___',tip:'detras de=behind, delante de=in front of'},
+{type:'fill',badge:'gram',rule:'estar - nosotros',q:'Nosotros ___ en la cocina.',blank:'estamos',hint:'estar - nosotros',tip:'nosotros goes with estamos'},
+{type:'fill',badge:'voc',rule:'Furniture - wardrobe',q:'Mi ropa esta en el ___.',blank:'ropero',hint:'wardrobe (Mexico) = el ___',tip:'el ropero=wardrobe in Mexico.'},
+{type:'fill',badge:'gram',rule:'estar - ustedes',q:'¿Dónde ___ ustedes ahora?',blank:'estan',hint:'estar - ustedes',tip:'ustedes goes with estan (same as ellos/ellas)'},
+{type:'fill',badge:'voc',rule:'Floor',q:'Vivo en el ___ piso. (third)',blank:'tercer',hint:'3rd = ___',tip:'tercer (before masc. noun) = tercero shortened.'},
+{type:'ord',badge:'gram',rule:'hay - description',q:'Order: In my house there are four rooms.',words:['cuartos.','En','hay','casa','mi','cuatro'],sentence:'En mi casa hay cuatro cuartos.',tip:'En mi casa=In my house. hay=there are. cuatro cuartos=four bedrooms.'},
+{type:'ord',badge:'gram',rule:'estar - location',q:'Order: The keys are on the table.',words:['encima','Las','estan','llaves','de la mesa.'],sentence:'Las llaves estan encima de la mesa.',tip:'encima de=on top of. las llaves (pl.) goes with estan'},
+{type:'ord',badge:'gram',rule:'hay - question',q:'Order: Is there a supermarket near here?',words:['aqui?','cerca','Hay','de','un','supermercado'],sentence:'Hay un supermercado cerca de aqui?',tip:'Hay + article + noun + location? cerca de aqui=near here'},
+{type:'ord',badge:'voc',rule:'Describing home',q:'Order: My house has a big garden.',words:['jardín','Mi','tiene','grande.','casa','un'],sentence:'Mi casa tiene un jardín grande.',tip:'tener=to have (for features). un jardín grande=a big garden (adjective after noun)'},
+{type:'ord',badge:'gram',rule:'estar + preposition',q:'Order: The pharmacy is next to the bank.',words:['banco.','esta','La','del','lado','al','farmacia'],sentence:'La farmacia esta al lado del banco.',tip:'al lado de=next to. de+el=del.'},
+{type:'ord',badge:'gram',rule:'no hay',q:'Order: There is no hot water in the bathroom.',words:['el','caliente','No','bano.','en','hay','agua'],sentence:'No hay agua caliente en el bano.',tip:'No hay=there is no. agua caliente=hot water.'},
+{type:'ord',badge:'voc',rule:'Location in home',q:'Order: The kitchen is behind the living room.',words:['sala.','de la','detras','La','esta','cocina'],sentence:'La cocina esta detras de la sala.',tip:'detras de=behind. la sala=living room (Mexico).'},
+{type:'ord',badge:'gram',rule:'estar - plural',q:'Order: My parents are in the kitchen.',words:['en','estan','Mis','la','padres','cocina.'],sentence:'Mis padres estan en la cocina.',tip:'mis padres (plural) goes with estan.'},
+{type:'ord',badge:'gram',rule:'hay + estar contrast',q:'Order: There is a park and it is very near.',words:['parque','cerca.','y','un','muy','esta','Hay'],sentence:'Hay un parque y esta muy cerca.',tip:'hay (existence) + esta (location). Two different verbs.'},
+{type:'ord',badge:'voc',rule:'Household routine',q:'Order: Almost every day I clean my room.',words:['cuarto.','mi','limpio','todos','los','Casi','dias'],sentence:'Casi todos los dias limpio mi cuarto.',tip:'casi todos los dias=almost every day, limpio=I clean, mi cuarto=my room'}
+]},
+
+{id:'sports',icon:'&#9917;',name:'Sports & Free Time',sub:'Deportes - poder - jugar - frecuencia',color:'#fd7e14',
+tags:[['voc','Sports'],['gram','poder/jugar'],['gram','Frequency']],
+exercises:[
+{type:'mc',badge:'voc',rule:'Sports vocabulary',q:'What is nadar?',opts:['to run','to swim','to play','to cycle'],correct:1,tip:'nadar(swim) correr(run) jugar(play) andar en bici(cycle) practicar deporte(do sport)'},
+{type:'mc',badge:'gram',rule:'jugar - stem change',q:'Complete: Yo ___ al futbol.',opts:['jugo','juego correcto','juego','jugamos'],correct:2,tip:'Jugar stem changes u to ue: juego/juegas/juega/jugamos/juegan'},
+{type:'mc',badge:'gram',rule:'poder - yo',q:'I can swim in Spanish:',opts:['Yo se nadar.','Yo puedo nadar.','Yo juego nadar.','Yo puedes nadar.'],correct:1,tip:'Poder=to be able to/can. poder: puedo/puedes/puede/podemos/pueden'},
+{type:'mc',badge:'gram',rule:'Frequency adverbs',q:'I sometimes play tennis. Which adverb?',opts:['siempre','nunca','a veces','todos los dias'],correct:2,tip:'siempre(always) normalmente(usually) a veces(sometimes) casi nunca(almost never) nunca(never)'},
+{type:'mc',badge:'voc',rule:'Free time activities',q:'What does ver la television mean?',opts:['to listen to music','to read books','to watch television','to play videogames'],correct:2,tip:'ver la tele(watch TV) escuchar musica(listen to music) leer(read) salir con amigos(go out)'},
+{type:'mc',badge:'gram',rule:'jugar - ellos',q:'Complete: Ellos ___ al basquetbol.',opts:['juego','juegas','juega','juegan'],correct:3,tip:'ellos/ellas/ustedes goes with juegan (stem change u to ue)'},
+{type:'mc',badge:'gram',rule:'poder + infinitive',q:'She can speak Spanish in Spanish:',opts:['Ella puede habla espanol.','Ella puede hablando espanol.','Ella puede hablar espanol.','Ella puedes hablar espanol.'],correct:2,tip:'Poder is always followed by an INFINITIVE: puede + hablar / nadar / jugar / correr'},
+{type:'mc',badge:'voc',rule:'Sports - popular in Mexico',q:'Which sport is most popular in Mexico?',opts:['baseball','basketball','football (soccer)','tennis'],correct:2,tip:'Futbol (soccer) is the most popular sport in Mexico!'},
+{type:'mc',badge:'gram',rule:'Frequency - position',q:'Where do frequency adverbs usually go?',opts:['always at the end','always at the start','before or after the verb','only with ser'],correct:2,tip:'siempre/nunca/a veces usually come before the verb or at the start.'},
+{type:'mc',badge:'voc',rule:'Sport - equipment',q:'What do you need to play football?',opts:['una pelota y una raqueta','un balon y unos tenis','una bicicleta','una alberca'],correct:1,tip:'In Mexico: tenis=sports shoes, alberca=swimming pool. balon=football, tenis=trainers'},
+{type:'mc',badge:'gram',rule:'jugar - nosotros',q:'Complete: Nosotros ___ al tenis cada semana.',opts:['juego','juegas','jugamos','juegan'],correct:2,tip:'nosotros goes with jugamos (NO stem change for nosotros!)'},
+{type:'mc',badge:'gram',rule:'poder - question',q:'Can you come? in Spanish:',opts:['Puedes venir?','Puede venir?','Puedo venir?','Pueden venir?'],correct:0,tip:'tu goes with puedes. Puedes + infinitive? = Can you...?'},
+{type:'mc',badge:'voc',rule:'Free time - going out',q:'Salir a cenar means:',opts:['to go for a walk','to go out for dinner','to go shopping','to go to the cinema'],correct:1,tip:'salir a cenar(go out for dinner) salir a caminar(go for a walk) ir de compras(go shopping)'},
+{type:'mc',badge:'gram',rule:'Frequency - nunca',q:'I never watch football in Spanish:',opts:['Nunca veo el futbol.','A veces veo el futbol.','No siempre veo el futbol.','Siempre veo el futbol.'],correct:0,tip:'Nunca = never. With nunca at the start, no extra no needed.'},
+{type:'mc',badge:'voc',rule:'Sports - verbs',q:'Which verb is used with futbol?',opts:['hacer futbol','nadar futbol','jugar al futbol','correr futbol'],correct:2,tip:'jugar al + sport: jugar al futbol/basquetbol/tenis. hacer + activity: hacer yoga/ejercicio.'},
+{type:'mc',badge:'gram',rule:'poder - negative',q:'I can not go today in Spanish:',opts:['No puedo ir hoy.','No puede ir hoy.','No puedes ir hoy.','No pueden ir hoy.'],correct:0,tip:'no puedo + infinitive = I can not + verb.'},
+{type:'mc',badge:'voc',rule:'Free time - reading',q:'Leer una novela means:',opts:['to watch a film','to listen to a podcast','to read a novel','to write a story'],correct:2,tip:'leer=to read, ver una pelicula=to watch a film, escuchar=to listen'},
+{type:'mc',badge:'gram',rule:'jugar - usted',q:'Complete: Usted ___ al golf?',opts:['juegas','juego','juega','jugamos'],correct:2,tip:'usted goes with juega (same as el/ella). Polite form used with older people.'},
+{type:'mc',badge:'voc',rule:'Sport locations',q:'Where do you swim in Mexico?',opts:['en el estadio','en la cancha','en la alberca','en la pista'],correct:2,tip:'alberca(swimming pool in Mexico) estadio(stadium) cancha(court/field) pista(track)'},
+{type:'mc',badge:'gram',rule:'Frequency + schedule',q:'I play football every Sunday uses:',opts:['Juego al futbol en domingo.','Juego al futbol los domingos.','Juego al futbol cada domingo.','Both b and c are correct.'],correct:3,tip:'los domingos OR cada domingo = every Sunday. Both are correct!'},
+{type:'fill',badge:'gram',rule:'jugar - yo',q:'Yo ___ al basquetbol los fines de semana.',blank:'juego',hint:'jugar - yo (u to ue)',tip:'yo goes with juego. Remember: u to ue stem change.'},
+{type:'fill',badge:'gram',rule:'poder - yo',q:'No ___ ir al partido hoy.',blank:'puedo',hint:'poder - yo',tip:'yo goes with puedo. No puedo=I can not.'},
+{type:'fill',badge:'voc',rule:'Frequency adverb',q:'___ hago ejercicio por las mañanas. (always)',blank:'Siempre',hint:'always = ___',tip:'siempre=always. Usually at start of sentence or before the verb.'},
+{type:'fill',badge:'gram',rule:'jugar - tu',q:'___ al futbol? (Do you play football?)',blank:'Juegas',hint:'jugar - tu',tip:'tu goes with juegas (u to ue stem change)'},
+{type:'fill',badge:'voc',rule:'Sport verb - hacer',q:'Me gusta ___ yoga los domingos.',blank:'hacer',hint:'to do yoga = ___ yoga',tip:'hacer is used with: hacer yoga / hacer ejercicio / hacer deporte.'},
+{type:'fill',badge:'gram',rule:'poder - tu',q:'___ venir a la fiesta?',blank:'Puedes',hint:'poder - tu',tip:'tu goes with puedes. Puedes + infinitive? = Can you...?'},
+{type:'fill',badge:'voc',rule:'Never',q:'___ veo la television. (never)',blank:'Nunca',hint:'never = ___',tip:'nunca=never. At start of sentence no extra no needed.'},
+{type:'fill',badge:'gram',rule:'jugar - ella',q:'Mi hermana ___ al tenis muy bien.',blank:'juega',hint:'jugar - ella (u to ue)',tip:'el/ella/usted goes with juega'},
+{type:'fill',badge:'voc',rule:'Free time',q:'Los viernes salgo con mis ___. (friends)',blank:'amigos',hint:'friends = ___',tip:'amigo/amigos=friend/friends. salir con amigos=to go out with friends'},
+{type:'fill',badge:'gram',rule:'poder - nosotros',q:'___ ir al partido juntos?',blank:'Podemos',hint:'poder - nosotros',tip:'nosotros goes with podemos. No stem change for nosotros.'},
+{type:'fill',badge:'voc',rule:'Sport - pool Mexico',q:'Nado en la ___ tres veces a la semana.',blank:'alberca',hint:'swimming pool (Mexico) = la ___',tip:'alberca=swimming pool in Mexico.'},
+{type:'fill',badge:'gram',rule:'Frequency - a veces',q:'___ juego al ajedrez con mi abuelo.',blank:'A veces',hint:'sometimes = ___',tip:'A veces (two words) = sometimes.'},
+{type:'fill',badge:'gram',rule:'jugar - ustedes',q:'___ ustedes al voleibol?',blank:'Juegan',hint:'jugar - ustedes',tip:'ustedes goes with juegan (stem change u to ue)'},
+{type:'fill',badge:'voc',rule:'Sport - running',q:'Me gusta ___ en el parque.',blank:'correr',hint:'to run = ___',tip:'correr=to run. No jugar for running!'},
+{type:'fill',badge:'gram',rule:'poder - ella',q:'Ella no ___ jugar hoy porque esta enferma.',blank:'puede',hint:'poder - ella',tip:'el/ella/usted goes with puede. No puede + infinitive = can not + verb.'},
+{type:'ord',badge:'gram',rule:'Frequency + verb',q:'Order: I always go running on Sundays.',words:['a','domingos.','correr','los','siempre','Voy'],sentence:'Siempre voy a correr los domingos.',tip:'Frequency adverb at start. voy a + infinitive = I go to. los domingos=every Sunday.'},
+{type:'ord',badge:'gram',rule:'jugar - question',q:'Order: Do you play football on weekends?',words:['semana?','fines','al','Juegas','de','futbol','los'],sentence:'Juegas al futbol los fines de semana?',tip:'Juegas al + sport? los fines de semana=on weekends'},
+{type:'ord',badge:'gram',rule:'poder - negative',q:'Order: I can not come to the match.',words:['mañana.','puedo','No','venir','al','partido'],sentence:'No puedo venir al partido mañana.',tip:'No puedo + infinitive = I can not. al partido=to the match (a+el=al)'},
+{type:'ord',badge:'voc',rule:'Free time routine',q:'Order: On Saturdays I go to the gym.',words:['al','los','Voy','sabados','gimnasio.'],sentence:'Los sabados voy al gimnasio.',tip:'los sabados=on Saturdays. voy al (a+el=al) gimnasio=I go to the gym.'},
+{type:'ord',badge:'gram',rule:'jugar - ellos',q:'Order: My brothers play basketball every week.',words:['semana.','juegan','Mis','basquetbol','hermaños','al','cada'],sentence:'Mis hermaños juegan al basquetbol cada semana.',tip:'ellos goes with juegan. al basquetbol. cada semana=every week.'},
+{type:'ord',badge:'gram',rule:'poder - question',q:'Order: Can you teach me to swim?',words:['nadar?','a','Puedes','ensenarme'],sentence:'Puedes ensenarme a nadar?',tip:'Puedes + infinitive? ensenarme=to teach me, a nadar=to swim'},
+{type:'ord',badge:'voc',rule:'Activity preference',q:'Order: I prefer swimming to running.',words:['correr.','nadar','Prefiero','a'],sentence:'Prefiero nadar a correr.',tip:'Prefiero + activity + a + activity = I prefer ... to ... Both use infinitive.'},
+{type:'ord',badge:'gram',rule:'Frequency - nunca',q:'Order: She never plays video games.',words:['videojuegos.','nunca','Ella','juega','a'],sentence:'Ella nunca juega a los videojuegos.',tip:'nunca before verb OR at start. jugar a los videojuegos=to play video games.'},
+{type:'ord',badge:'gram',rule:'jugar + poder',q:'Order: He can not play today because he is injured.',words:['lesionado.','jugar','puede','porque','No','hoy','esta'],sentence:'No puede jugar hoy porque esta lesionado.',tip:'No puede + infinitive = He can not. porque=because. esta lesionado=he is injured (ESTAR for states)'},
+{type:'ord',badge:'voc',rule:'Weekend plans',q:'Order: This weekend we are going to play football.',words:['al','en','futbol','el','Este','a','vamos','parque.','fin','jugar','de','semana'],sentence:'Este fin de semana vamos a jugar al futbol en el parque.',tip:'vamos a + infinitive = we are going to. Este fin de semana=this weekend.'}
+]}
+];
+
+</script>
+
+<script>
+var curTopic=null,curMode='mc',qs=[],qi=0,sOk=0,sTot=0,streak=0,gOk=0,gTot=0,answered=false,placed=[],wrongs=[],isReview=false;
+
+function errKey(t){return 'gm_'+t.id;}
+function getErrs(t){try{return JSON.parse(localStorage.getItem(errKey(t))||'[]');}catch(e){return[];}}
+function saveErrs(t,a){try{localStorage.setItem(errKey(t),JSON.stringify(a));}catch(e){}}
+
+function buildGrid(){
+  var g=document.getElementById('topic-grid');
+  var levelTopics = (typeof topics_a2 !== 'undefined' && currentLevel === 'a2') ? topics_a2 : topics;
+  g.innerHTML=levelTopics.map(function(t){
+    var en=getErrs(t).length;
+    var mc=t.exercises.filter(function(e){return e.type==='mc';}).length;
+    var fi=t.exercises.filter(function(e){return e.type==='fill';}).length;
+    var or=t.exercises.filter(function(e){return e.type==='ord';}).length;
+    return '<div class="topic-card" style="--tc-color:'+t.color+'" onclick="startTopic(\''+t.id+'\')">'
+      +'<span class="tc-icon">'+t.icon+'</span>'
+      +'<div class="tc-name">'+t.name+'</div>'
+      +'<div class="tc-sub">'+t.sub+'</div>'
+      +'<div class="tc-tags">'
+        +t.tags.map(function(tg){return '<span class="tc-tag '+tg[0]+'">'+tg[1]+'</span>';}).join('')
+        +'<span class="tc-tag">'+mc+' MC</span>'
+        +'<span class="tc-tag">'+fi+' Fill</span>'
+        +'<span class="tc-tag">'+or+' Order</span>'
+        +(en>0?'<span class="tc-tag err">'+en+' to review</span>':'')
+      +'</div></div>';
+  }).join('');
+}
+
+var currentLevel = 'a1';
+
+function show(id){
+  ['screen-level','screen-select','screen-ex','screen-result'].forEach(function(s){
+    document.getElementById(s).style.display='none';
+  });
+  document.getElementById(id).style.display='block';
+}
+
+function goToLevels(){ show('screen-level'); }
+
+function selectLevel(lvl){
+  currentLevel = lvl;
+  var eyebrow = document.getElementById('sel-eyebrow');
+  if(lvl === 'a1') eyebrow.textContent = 'A1 · Principiante · Mexico';
+  else eyebrow.textContent = 'A2 · Pre-intermedio · Mexico';
+  show('screen-select');
+  buildGrid();
+}
+
+function goBack(){ show('screen-select'); buildGrid(); }
+
+function startTopic(id){
+  var arr = (typeof topics_a2 !== 'undefined' && currentLevel === 'a2') ? topics_a2 : topics;
+  for(var i=0;i<arr.length;i++){if(arr[i].id===id){curTopic=arr[i];break;}}
+  document.getElementById('ex-topic-name').textContent=curTopic.name;
+  document.getElementById('ex-topic-sub').textContent=curTopic.sub;
+  isReview=false;buildModeTabs();switchMode('mc');show('screen-ex');
+}
+
+function replayTopic(){isReview=false;switchMode(curMode);show('screen-ex');}
+
+function startReview(){
+  var saved=getErrs(curTopic);
+  if(!saved.length){alert('No errors saved yet! Complete a session first.');return;}
+  isReview=true;qs=shuffle(saved.slice());qi=sOk=sTot=streak=0;wrongs=[];
+  buildModeTabs();
+  document.getElementById('next-btn').classList.remove('show');
+  document.getElementById('prog-fill').classList.add('review');
+  renderQ();show('screen-ex');
+}
+
+function buildModeTabs(){
+  var en=getErrs(curTopic).length;
+  document.getElementById('mode-tabs').innerHTML=
+    '<button class="mode-tab'+(curMode==='mc'&&!isReview?' active':'')+'" onclick="switchMode(\'mc\')">Multiple Choice</button>'
+    +'<button class="mode-tab'+(curMode==='fill'&&!isReview?' active':'')+'" onclick="switchMode(\'fill\')">Fill in</button>'
+    +'<button class="mode-tab'+(curMode==='ord'&&!isReview?' active':'')+'" onclick="switchMode(\'ord\')">Order</button>'
+    +(en?'<button class="mode-tab err-tab'+(isReview?' active':'')+'" onclick="startReview()">Review errors <span class="err-count">'+en+'</span></button>':'');
+}
+
+function switchMode(m){
+  curMode=m;isReview=false;
+  document.getElementById('prog-fill').classList.remove('review');
+  qs=shuffle(curTopic.exercises.filter(function(e){return e.type===m;}).slice());
+  qi=sOk=sTot=streak=0;wrongs=[];
+  document.getElementById('next-btn').classList.remove('show');
+  buildModeTabs();renderQ();
+}
+
+function renderQ(){
+  if(qi>=qs.length){showResult();return;}
+  answered=false;
+  var q=qs[qi];updateProg();
+  var rev=isReview?'<span class="ex-badge review">Review</span>':'';
+  var inp='';
+  if(q.type==='mc'){
+    var L=['A','B','C','D'];
+    inp='<div class="opts">'+q.opts.map(function(o,i){
+      return '<button class="opt" id="opt-'+i+'" onclick="subMC('+i+')"><span class="opt-ltr">'+L[i]+'</span>'+o+'</button>';
+    }).join('')+'</div>';
+  }else if(q.type==='fill'){
+    inp='<div class="fill-wrap">'
+      +'<input class="fill-inp" id="fill-inp" type="text" placeholder="'+q.hint+'..." '
+      +'onkeydown="if(event.key===\'Enter\')subFill()" autocomplete="off" autocorrect="off" spellcheck="false">'
+      +'<button class="fill-btn" onclick="subFill()">Check</button></div>';
+  }else{
+    placed=[];
+    var sh=shuffle(q.words.slice());
+    inp='<div class="order-wrap">'
+      +'<div class="order-label">Available words — click to add:</div>'
+      +'<div class="order-chips" id="order-chips">'
+      +sh.map(function(w,i){return '<span class="chip" id="chip-'+i+'" onclick="placeChip('+i+',this)">'+w+'</span>';}).join('')
+      +'</div>'
+      +'<div class="order-label">Your sentence — click to remove:</div>'
+      +'<div class="order-zone" id="order-zone"></div>'
+      +'<button class="check-btn" onclick="subOrd()">Check</button></div>';
+  }
+  document.getElementById('ex-area').innerHTML=
+    '<div class="ex-card">'
+    +'<div class="ex-meta">'+rev+'<span class="ex-badge '+q.badge+'">'+( q.badge==='gram'?'Grammar':'Vocabulary')+'</span>'
+    +'<span class="ex-badge mode">'+mLabel(q.type)+'</span></div>'
+    +'<div class="ex-rule">'+q.rule+'</div>'
+    +'<div class="ex-question">'+q.q+'</div>'
+    +'<div class="ex-instruction">'+mInstr(q.type)+'</div>'
+    +inp
+    +'<div class="feedback" id="feedback"></div></div>';
+  if(q.type==='fill')setTimeout(function(){var i=document.getElementById('fill-inp');if(i)i.focus();},80);
+}
+
+function mLabel(t){return t==='mc'?'Multiple choice':t==='fill'?'Fill in the gap':'Word order';}
+function mInstr(t){return t==='mc'?'Choose the correct answer.':t==='fill'?'Type the missing word in Spanish.':'Click the words to build the sentence.';}
+
+function subMC(idx){
+  if(answered)return;answered=true;
+  var q=qs[qi],ok=idx===q.correct;
+  recScore(ok,q);
+  document.querySelectorAll('.opt').forEach(function(b,i){
+    b.disabled=true;
+    if(i===q.correct)b.classList.add('correct');
+    if(i===idx&&!ok)b.classList.add('wrong');
+  });
+  showFB(ok,ok?'Correct! Well done.':'Correct answer: "'+q.opts[q.correct]+'"',q.tip);
+  document.getElementById('next-btn').classList.add('show');
+}
+
+function subFill(){
+  if(answered)return;
+  var inp=document.getElementById('fill-inp'),val=inp.value.trim();
+  if(!val)return;answered=true;inp.disabled=true;
+  var q=qs[qi];
+  var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();};
+  var ok=norm(val)===norm(q.blank);
+  recScore(ok,q);
+  inp.classList.add(ok?'correct':'wrong');
+  showFB(ok,ok?'Correct!':'Correct answer: <strong>'+q.blank+'</strong>',q.tip);
+  document.getElementById('next-btn').classList.add('show');
+}
+
+function placeChip(idx,el){
+  if(el.classList.contains('placed'))return;
+  el.classList.add('placed');placed.push({idx:idx,word:el.textContent});
+  var zone=document.getElementById('order-zone'),span=document.createElement('span');
+  span.className='chip placed';span.textContent=el.textContent;
+  span.onclick=function(){span.remove();placed=placed.filter(function(p){return p.idx!==idx;});document.getElementById('chip-'+idx).classList.remove('placed');};
+  zone.appendChild(span);zone.classList.add('active');
+}
+
+function subOrd(){
+  if(answered||!placed.length)return;answered=true;
+  var q=qs[qi],built=placed.map(function(p){return p.word;}).join(' ');
+  var norm=function(s){return s.toLowerCase().replace(/[?!.,]/g,'').replace(/\s+/g,' ').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
+  var ok=norm(built)===norm(q.sentence);
+  recScore(ok,q);
+  document.querySelectorAll('.order-zone .chip').forEach(function(c){c.classList.add(ok?'correct-chip':'wrong-chip');});
+  document.querySelectorAll('.check-btn').forEach(function(b){b.disabled=true;});
+  showFB(ok,ok?'Perfect sentence!':'Correct order: <strong>'+q.sentence+'</strong>',q.tip);
+  document.getElementById('next-btn').classList.add('show');
+}
+
+function showFB(ok,msg,tip){
+  var fb=document.getElementById('feedback');
+  fb.className='feedback '+(ok?'ok':'err');
+  fb.innerHTML=(ok?'&#10003; ':'&#10007; ')+msg+(tip?'<span class="tip">&#128161; '+tip+'</span>':'');
+  fb.style.display='block';
+}
+
+function recScore(ok,q){
+  sTot++;gTot++;
+  if(ok){sOk++;gOk++;streak++;}
+  else{streak=0;if(!isReview){wrongs.push(q);addErr(q);}}
+  document.getElementById('sc-ok').textContent=gOk;
+  document.getElementById('sc-tot').textContent=gTot;
+  document.getElementById('sc-pct').textContent=gTot?Math.round(gOk/gTot*100)+'%':'--';
+  document.getElementById('prog-streak').textContent=streak+' streak';
+}
+
+function addErr(q){
+  var saved=getErrs(curTopic),id=q.rule+'||'+q.q;
+  if(!saved.some(function(e){return e.rule+'||'+e.q===id;})){saved.push(q);saveErrs(curTopic,saved);}
+}
+
+function nextQ(){
+  if(isReview&&answered){
+    var q=qs[qi],id=q.rule+'||'+q.q;
+    saveErrs(curTopic,getErrs(curTopic).filter(function(e){return e.rule+'||'+e.q!==id;}));
+  }
+  qi++;document.getElementById('next-btn').classList.remove('show');renderQ();
+}
+
+function updateProg(){
+  document.getElementById('prog-text').textContent='Question '+(qi+1)+' of '+qs.length;
+  document.getElementById('prog-fill').style.width=Math.round(qi/qs.length*100)+'%';
+}
+
+function showResult(){
+  var pct=sTot?Math.round(sOk/sTot*100):0;
+  document.getElementById('res-icon').innerHTML=pct>=80?'&#127942;':pct>=50?'&#128170;':'&#128218;';
+  document.getElementById('res-title').textContent=pct>=80?'Excellent!':pct>=50?'Good job!':'Keep practising!';
+  document.getElementById('res-sub').textContent=curTopic.name+(isReview?' - Review':' - '+mLabel(curMode));
+  document.getElementById('res-ok').textContent=sOk;
+  document.getElementById('res-tot').textContent=sTot;
+  document.getElementById('res-pct').textContent=pct+'%';
+  var saved=getErrs(curTopic),eb=document.getElementById('res-err-box'),el=document.getElementById('res-err-list');
+  if(isReview){
+    eb.style.display='block';
+    if(saved.length){
+      document.getElementById('res-err-title').textContent='Still needs work ('+saved.length+')';
+      el.innerHTML=saved.slice(0,5).map(function(e){return '<div class="res-err-item"><strong>'+e.rule+'</strong> - '+e.q.substring(0,55)+'...</div>';}).join('');
+    }else{
+      document.getElementById('res-err-title').innerHTML='All errors cleared!';
+      el.innerHTML='<div class="res-err-item" style="color:var(--green)">Great work - all errors reviewed!</div>';
+    }
+  }else if(wrongs.length){
+    eb.style.display='block';
+    document.getElementById('res-err-title').textContent='Added to review ('+wrongs.length+')';
+    el.innerHTML=wrongs.slice(0,4).map(function(e){return '<div class="res-err-item"><strong>'+e.rule+'</strong> - '+e.q.substring(0,55)+'</div>';}).join('');
+  }else{eb.style.display='none';}
+  var rn=saved.length;
+  document.getElementById('res-btns').innerHTML=
+    '<button class="rbtn rbtn-p" onclick="replayTopic()">Try again</button>'
+    +(rn&&!isReview?'<button class="rbtn rbtn-r" onclick="startReview()">Review '+rn+' errors</button>':'')
+    +'<button class="rbtn rbtn-g" onclick="goBack()">Back to topics</button>';
+  show('screen-result');
+}
+
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+show('screen-level');
+
+var topics_a2 = [
+
+{id:'a2_routines',icon:'⏰',name:'Habits & Daily Routines',sub:'Hábitos · verbos reflexivos · presente continuo',color:'#00d4aa',
+tags:[['gram','Reflexive verbs'],['gram','Present continuous'],['voc','Routines']],
+exercises:[
+{type:'mc',badge:'gram',rule:'Verbos reflexivos - yo',q:'Complete: Yo ___ a las siete.',opts:['levanto','me levanto','te levantas','se levanta'],correct:1,tip:'Reflexive verbs need a reflexive pronoun: me/te/se/nos/se. me levanto = I get up'},
+{type:'mc',badge:'gram',rule:'Verbos reflexivos - tú',q:'Complete: ¿A qué hora ___ tú?',opts:['acuestas','te acuestas','me acuesto','se acuesta'],correct:1,tip:'tú → te + verb. te acuestas = you go to bed'},
+{type:'mc',badge:'gram',rule:'Presente continuo - formación',q:'How is the present continuous formed?',opts:['estar + infinitivo','ser + gerundio','estar + gerundio','tener + gerundio'],correct:2,tip:'Presente continuo = estar + gerundio (-ando/-iendo). Estoy comiendo = I am eating'},
+{type:'mc',badge:'gram',rule:'Gerundio - ar verbs',q:'What is the gerundio of "hablar"?',opts:['hablando','hablendo','habliendo','hablar'],correct:0,tip:'-ar verbs → -ando: hablar→hablando, trabajar→trabajando, caminar→caminando'},
+{type:'mc',badge:'gram',rule:'Gerundio - er/ir verbs',q:'What is the gerundio of "comer"?',opts:['comando','comiendo','comendo','comiente'],correct:1,tip:'-er/-ir verbs → -iendo: comer→comiendo, vivir→viviendo, leer→leyendo'},
+{type:'mc',badge:'gram',rule:'Presente continuo vs simple',q:'"I eat breakfast every day" uses:',opts:['Estoy desayunando cada día.','Desayuno cada día.','Estoy desayuno cada día.','Desayunando cada día.'],correct:1,tip:'Present simple for habits/routines. Present continuous for what is happening RIGHT NOW.'},
+{type:'mc',badge:'gram',rule:'Presente continuo - ahora',q:'"She is watching TV right now" uses:',opts:['Ella ve la televisión ahora.','Ella está viendo la televisión ahora.','Ella está ve la televisión.','Ella viendo la televisión ahora.'],correct:1,tip:'Right now / at this moment → use present continuous: está + viendo'},
+{type:'mc',badge:'voc',rule:'Rutinas - vocabulary',q:'What does "madrugar" mean?',opts:['to stay up late','to get up very early','to sleep in','to take a nap'],correct:1,tip:'madrugar=to get up very early · trasnochar=to stay up late · dormir la siesta=to take a nap'},
+{type:'mc',badge:'gram',rule:'Verbos reflexivos - nosotros',q:'Complete: Nosotros ___ los dientes.',opts:['lavamos','nos lavamos','se lavan','te lavas'],correct:1,tip:'nosotros → nos + verb. nos lavamos = we brush (our teeth)'},
+{type:'mc',badge:'gram',rule:'Reflexivo vs no reflexivo',q:'Which sentence means "I wash myself"?',opts:['Lavo el coche.','Me lavo.','Lavo la ropa.','Me lavo el coche.'],correct:1,tip:'Me lavo = I wash myself (reflexive). Lavo el coche = I wash the car (not reflexive).'},
+{type:'mc',badge:'voc',rule:'Frequency expressions',q:'Order these from most to least frequent:',opts:['siempre · a veces · nunca','nunca · siempre · a veces','a veces · siempre · nunca','siempre · nunca · a veces'],correct:0,tip:'siempre(always)→normalmente→a menudo→a veces(sometimes)→casi nunca→nunca(never)'},
+{type:'mc',badge:'gram',rule:'Presente continuo - negative',q:'"I am not working today" in Spanish:',opts:['No trabajo hoy.','No estoy trabajando hoy.','Estoy no trabajando hoy.','No estando trabajando hoy.'],correct:1,tip:'Negative: No + estoy/estás/está... + gerundio. No estoy trabajando.'},
+{type:'mc',badge:'voc',rule:'Rutinas - verbs',q:'What does "ducharse" mean?',opts:['to get dressed','to comb your hair','to have a shower','to shave'],correct:2,tip:'ducharse(shower) · vestirse(get dressed) · peinarse(comb hair) · afeitarse(shave)'},
+{type:'mc',badge:'gram',rule:'Gerundio irregular',q:'What is the gerundio of "leer"?',opts:['leiendo','leendo','leyendo','leeando'],correct:2,tip:'Irregular gerundios: leer→leyendo · oír→oyendo · ir→yendo · poder→pudiendo'},
+{type:'mc',badge:'gram',rule:'Presente continuo - question',q:'"What are you doing?" in Spanish:',opts:['¿Qué haces?','¿Qué estás haciendo?','¿Qué hace?','¿Qué estás hacer?'],correct:1,tip:'¿Qué estás haciendo? = What are you doing (right now)?'},
+{type:'mc',badge:'voc',rule:'Adverbs of frequency',q:'"Dos veces a la semana" means:',opts:['twice a day','twice a month','twice a week','twice a year'],correct:2,tip:'una vez=once · dos veces=twice · tres veces=three times + al día/a la semana/al mes/al año'},
+{type:'mc',badge:'gram',rule:'Reflexivos - se',q:'Complete: Mi hermano ___ muy tarde.',opts:['acuesta','se acuesta','me acuesto','te acuestas'],correct:1,tip:'él/ella/usted → se + verb. se acuesta = he/she goes to bed'},
+{type:'mc',badge:'gram',rule:'Contraste presente simple/continuo',q:'Which is correct for a current action?',opts:['Normalmente como a las dos.','¡Silencio! Estoy estudiando.','Siempre me ducho por la mañana.','Me levanto a las siete.'],correct:1,tip:'Present continuous = action happening NOW. ¡Silencio! Estoy estudiando = Quiet! I\'m studying.'},
+{type:'mc',badge:'voc',rule:'Rutinas - time expressions',q:'"Por las mañanas" means:',opts:['every night','in the mornings','on weekdays','at noon'],correct:1,tip:'por las mañanas(in the mornings) · por las tardes(in the afternoons) · por las noches(at night)'},
+{type:'mc',badge:'gram',rule:'Reflexivos - acostarse',q:'Conjugate "acostarse" for ellos:',opts:['acuestan','se acuestan','nos acostamos','te acuestas'],correct:1,tip:'acostarse is stem-changing (o→ue): me acuesto/te acuestas/se acuesta/nos acostamos/se acuestan'},
+{type:'fill',badge:'gram',rule:'Verbos reflexivos - yo',q:'Yo me ___ a las siete de la mañana. (to get up)',blank:'levanto',hint:'levantarse → yo me ___',tip:'yo me levanto = I get up. Reflexive: me/te/se/nos/se'},
+{type:'fill',badge:'gram',rule:'Gerundio - ar',q:'Estoy ___ en el jardín. (to walk)',blank:'caminando',hint:'caminar → gerundio: camin___',tip:'-ar verbs: -ando. caminar → caminando'},
+{type:'fill',badge:'gram',rule:'Presente continuo',q:'¿Qué estás ___? (doing)',blank:'haciendo',hint:'hacer → gerundio irregular',tip:'hacer → haciendo (irregular gerundio). Other irregulars: decir→diciendo, venir→viniendo'},
+{type:'fill',badge:'voc',rule:'Rutina - morning',q:'Me ___ los dientes después del desayuno. (brush)',blank:'lavo',hint:'lavarse → yo me ___',tip:'lavarse los dientes = to brush your teeth. me lavo = I wash/brush'},
+{type:'fill',badge:'gram',rule:'Reflexivo - tú',q:'¿Te ___ antes o después de cenar? (shower)',blank:'duchas',hint:'ducharse → tú te ___',tip:'tú te duchas = you shower. ducharse is a regular reflexive verb.'},
+{type:'fill',badge:'gram',rule:'Gerundio - ir',q:'Mi madre está ___ la cena. (to prepare)',blank:'preparando',hint:'preparar → gerundio: prepar___',tip:'-ar verbs: -ando. preparar → preparando'},
+{type:'fill',badge:'voc',rule:'Frequency',q:'Voy al gimnasio ___ veces a la semana. (three)',blank:'tres',hint:'three = ___',tip:'tres veces a la semana = three times a week'},
+{type:'fill',badge:'gram',rule:'Reflexivo - nosotros',q:'Nosotros nos ___ a las once. (go to bed)',blank:'acostamos',hint:'acostarse → nosotros nos ___',tip:'nosotros nos acostamos. Note: no stem change for nosotros in stem-changing verbs!'},
+{type:'fill',badge:'gram',rule:'Presente continuo - negative',q:'No ___ trabajando hoy, es domingo.',blank:'estoy',hint:'estar → yo ___',tip:'No estoy trabajando = I\'m not working. estar conjugated + gerundio.'},
+{type:'fill',badge:'voc',rule:'Rutinas - verb',q:'Me ___ el pelo cada mañana. (to comb)',blank:'peino',hint:'peinarse → yo me ___',tip:'peinarse = to comb one\'s hair. me peino = I comb my hair'},
+{type:'fill',badge:'gram',rule:'Gerundio - leer',q:'Estoy ___ un libro muy interesante.',blank:'leyendo',hint:'leer → gerundio irregular',tip:'leer → leyendo (irregular: i→y between vowels)'},
+{type:'fill',badge:'voc',rule:'Frequency expression',q:'Hago ejercicio ___ los días. (every)',blank:'todos',hint:'every day = ___ los días',tip:'todos los días = every day · todas las semanas = every week'},
+{type:'fill',badge:'gram',rule:'Reflexivo - se',q:'Mi padre se ___ a las seis. (wake up)',blank:'despierta',hint:'despertarse → él se ___',tip:'despertarse (e→ie): me despierto/te despiertas/se despierta/nos despertamos/se despiertan'},
+{type:'fill',badge:'gram',rule:'Presente continuo - ella',q:'Ella está ___ con sus amigos ahora.',blank:'hablando',hint:'hablar → gerundio',tip:'hablar → hablando. está hablando = she is talking'},
+{type:'fill',badge:'voc',rule:'Rutinas - time',q:'Normalmente me acuesto ___ las once de la noche.',blank:'a',hint:'at (time) = ___',tip:'acostarse a las + time = to go to bed at...'},
+{type:'ord',badge:'gram',rule:'Reflexivo - orden',q:'Order: I get up at seven every day.',words:['a','todos','levanto','Me','las','siete','días.','los'],sentence:'Me levanto a las siete todos los días.',tip:'Reflexive: me + verb. a las siete = at seven. todos los días = every day'},
+{type:'ord',badge:'gram',rule:'Presente continuo',q:'Order: She is reading a very good book.',words:['leyendo','muy','libro','Está','un','bueno.'],sentence:'Está leyendo un libro muy bueno.',tip:'está + leyendo (gerundio). Adjective after noun: libro muy bueno.'},
+{type:'ord',badge:'gram',rule:'Negativo reflexivo',q:'Order: My brother doesn\'t shower in the morning.',words:['la','se','por','No','ducha','mañana.','hermano','mi'],sentence:'Mi hermano no se ducha por la mañana.',tip:'No + reflexive pronoun + verb. por la mañana = in the morning.'},
+{type:'ord',badge:'gram',rule:'Presente continuo pregunta',q:'Order: What are you doing right now?',words:['ahora','estás','mismo?','¿Qué','haciendo'],sentence:'¿Qué estás haciendo ahora mismo?',tip:'ahora mismo = right now. ¿Qué estás haciendo? = What are you doing?'},
+{type:'ord',badge:'voc',rule:'Rutina diaria',q:'Order: I always brush my teeth after breakfast.',words:['el','después','Me','siempre','lavo','desayuno.','de','dientes','los'],sentence:'Siempre me lavo los dientes después del desayuno.',tip:'después del = after the. del = de + el.'},
+{type:'ord',badge:'gram',rule:'Verbos reflexivos',q:'Order: We go to bed very late on weekends.',words:['los','muy','los','de','nos','semana.','fines','tarde','acostamos'],sentence:'Los fines de semana nos acostamos muy tarde.',tip:'los fines de semana = on weekends. nos acostamos = we go to bed.'},
+{type:'ord',badge:'gram',rule:'Contraste simple/continuo',q:'Order: I usually work from home but today I\'m working in the office.',words:['pero','Normalmente','en','estoy','trabajo','hoy','casa,','la','desde','trabajando','oficina.'],sentence:'Normalmente trabajo desde casa, pero hoy estoy trabajando en la oficina.',tip:'trabajo (habit) vs estoy trabajando (right now today)'},
+{type:'ord',badge:'voc',rule:'Frequency',q:'Order: I go to the gym three times a week.',words:['a','tres','Voy','semana.','la','al','veces','gimnasio'],sentence:'Voy al gimnasio tres veces a la semana.',tip:'tres veces a la semana = three times a week. voy al (a+el) gimnasio.'},
+{type:'ord',badge:'gram',rule:'Gerundio irregular',q:'Order: My children are sleeping right now.',words:['ahora','durmiendo','mis','Están','hijos','mismo.'],sentence:'Mis hijos están durmiendo ahora mismo.',tip:'dormir → durmiendo (irregular gerundio, o→u). ahora mismo = right now.'},
+{type:'ord',badge:'gram',rule:'Reflexivo - ustedes',q:'Order: Do you all get dressed before breakfast?',words:['antes','¿Se','del','visten','desayuno?','ustedes'],sentence:'¿Se visten ustedes antes del desayuno?',tip:'vestirse (e→i): me visto/te vistes/se viste/nos vestimos/se visten. antes del = before the.'}
+]},
+
+{id:'a2_health',icon:'🏥',name:'Health & Illness',sub:'Salud · doler · pronombres OD · médico',color:'#ff6b6b',
+tags:[['gram','doler'],['gram','OD pronouns'],['voc','Health']],
+exercises:[
+{type:'mc',badge:'gram',rule:'Verbo: doler',q:'"My head hurts" in Spanish:',opts:['Me duele la cabeza.','Me duelo la cabeza.','Se duele la cabeza.','Duele mi cabeza.'],correct:0,tip:'doler works like gustar: me duele(singular) / me duelen(plural). Me duele la cabeza.'},
+{type:'mc',badge:'gram',rule:'doler - plural',q:'"My feet hurt" in Spanish:',opts:['Me duele los pies.','Me duelen los pies.','Me dueles los pies.','Se duelen los pies.'],correct:1,tip:'los pies = plural → me duelen. Compare: me duele la espalda / me duelen los pies.'},
+{type:'mc',badge:'voc',rule:'Body parts',q:'What is "la garganta"?',opts:['stomach','back','throat','chest'],correct:2,tip:'la garganta(throat) · el estómago(stomach) · la espalda(back) · el pecho(chest)'},
+{type:'mc',badge:'gram',rule:'Pronombres OD - lo/la',q:'"I take it (the medicine)" uses:',opts:['Lo tomo.','La tomo.','Le tomo.','Los tomo.'],correct:0,tip:'lo = it (masculine). el medicamento → lo tomo. la aspirina → la tomo.'},
+{type:'mc',badge:'gram',rule:'Pronombres OD - la',q:'"The doctor examines her" uses:',opts:['El médico lo examina.','El médico la examina.','El médico le examina.','El médico las examina.'],correct:1,tip:'la = her (feminine direct object). lo = him/it. la = her/it(fem).'},
+{type:'mc',badge:'voc',rule:'Health vocabulary',q:'What is "tener fiebre"?',opts:['to have a cough','to have a fever','to have a cold','to be dizzy'],correct:1,tip:'tener fiebre(fever) · tener tos(cough) · tener catarro/resfriado(cold) · estar mareado(dizzy)'},
+{type:'mc',badge:'gram',rule:'doler - te',q:'"Does your stomach hurt?" uses:',opts:['¿Te duele el estómago?','¿Le duele el estómago?','¿Me duele el estómago?','¿Se duele el estómago?'],correct:0,tip:'te duele = your ... hurts. ¿Te duele...? = Does your ... hurt?'},
+{type:'mc',badge:'gram',rule:'Pronombres OD - los/las',q:'"I have the results. I read them." uses:',opts:['Los leo.','Las leo.','Les leo.','Lo leo.'],correct:0,tip:'los resultados = masculine plural → los leo. las recetas = feminine plural → las leo.'},
+{type:'mc',badge:'voc',rule:'At the doctor - phrases',q:'"Me recetó antibióticos" means:',opts:['He prescribed me antibiotics','I bought antibiotics','I need antibiotics','He recommended antibiotics'],correct:0,tip:'recetar=to prescribe. Me recetó = he/she prescribed me. Very common at the doctor.'},
+{type:'mc',badge:'gram',rule:'Pronombres OD - position',q:'Where do OD pronouns go?',opts:['after the verb','before the conjugated verb','after the subject','at the end of the sentence'],correct:1,tip:'OD pronouns go BEFORE the conjugated verb: Lo compro / La veo / Los tengo.'},
+{type:'mc',badge:'voc',rule:'Síntomas',q:'What is "estar congestionado"?',opts:['to have a sore throat','to feel nauseous','to be congested/stuffy','to have a rash'],correct:2,tip:'congestionado(congested/stuffy) · náuseas(nausea) · sarpullido(rash) · picazón(itching)'},
+{type:'mc',badge:'gram',rule:'doler - nos',q:'"Our backs hurt" in Spanish:',opts:['Me duele la espalda.','Nos duele la espalda.','Nos duelen las espaldas.','Le duele la espalda.'],correct:1,tip:'nos duele = our ... hurts. (singular body part = duele, even though it refers to both)'},
+{type:'mc',badge:'voc',rule:'At the pharmacy',q:'"¿Tiene algo para el dolor de cabeza?" means:',opts:['Do you have a headache?','Do you have something for a headache?','Can you help me with my headache?','What causes headaches?'],correct:1,tip:'¿Tiene algo para...? = Do you have something for...? Very useful pharmacy phrase.'},
+{type:'mc',badge:'gram',rule:'Pronombres OD - with infinitive',q:'"I need to take it" in Spanish:',opts:['Necesito tomarlo.','Necesito lo tomar.','Lo necesito tomar.','Necesito tome lo.'],correct:0,tip:'With infinitive, OD pronoun attaches to the end: necesito tomarlo / quiero verla / puedo hacerlo.'},
+{type:'mc',badge:'voc',rule:'Health - treatments',q:'What is "hacer reposo"?',opts:['to take exercise','to rest/stay in bed','to go to the hospital','to take medication'],correct:1,tip:'hacer reposo=to rest · tomar medicamento=take medicine · guardar cama=stay in bed'},
+{type:'mc',badge:'gram',rule:'doler - le',q:'"Her throat hurts" in Spanish:',opts:['Me duele la garganta.','Te duele la garganta.','Le duele la garganta.','Se duele la garganta.'],correct:2,tip:'le duele = his/her ... hurts. A ella le duele la garganta.'},
+{type:'mc',badge:'voc',rule:'Body - internal',q:'What is "el riñón"?',opts:['lung','liver','kidney','heart'],correct:2,tip:'el riñón(kidney) · el pulmón(lung) · el hígado(liver) · el corazón(heart)'},
+{type:'mc',badge:'gram',rule:'Pronombres OD - lo/la distinction',q:'La receta está aquí. ___ firmo ahora.',opts:['Lo','La','Le','Las'],correct:1,tip:'la receta = feminine → La firmo. Always match gender of the noun replaced.'},
+{type:'mc',badge:'voc',rule:'Emergency',q:'"Llamar a una ambulancia" means:',opts:['to call a taxi','to call an ambulance','to go to the clinic','to call the doctor'],correct:1,tip:'llamar a una ambulancia=call an ambulance · urgencias=A&E / ER · emergencia=emergency'},
+{type:'mc',badge:'gram',rule:'doler - ¿qué te duele?',q:'"What hurts you?" in Spanish:',opts:['¿Qué te duele?','¿Cuánto te duele?','¿Dónde estás enfermo?','¿Qué te duelen?'],correct:0,tip:'¿Qué te duele? = What hurts (you)? Then answer: Me duele + body part.'},
+{type:'fill',badge:'gram',rule:'doler - yo',q:'Me ___ mucho la cabeza.',blank:'duele',hint:'doler → la cabeza (singular)',tip:'me duele(singular) / me duelen(plural). la cabeza=singular → duele'},
+{type:'fill',badge:'gram',rule:'doler - plural',q:'Me ___ los oídos.',blank:'duelen',hint:'doler → los oídos (plural)',tip:'los oídos=plural → me duelen. el oído = ear (internal)'},
+{type:'fill',badge:'voc',rule:'Síntoma',q:'Tengo ___ y no puedo respirar bien. (a cold)',blank:'catarro',hint:'cold/runny nose = ___',tip:'catarro/resfriado = cold. tener catarro = to have a cold.'},
+{type:'fill',badge:'gram',rule:'Pronombre OD - lo',q:'¿El medicamento? ___ tomo dos veces al día.',blank:'Lo',hint:'el medicamento = masculine → ___',tip:'masculine singular → lo. Lo tomo = I take it.'},
+{type:'fill',badge:'gram',rule:'Pronombre OD - la',q:'¿La receta? ___ tiene el médico.',blank:'La',hint:'la receta = feminine → ___',tip:'feminine singular → la. La tiene = he/she has it.'},
+{type:'fill',badge:'voc',rule:'At the doctor',q:'El médico me ___ antibióticos. (prescribed)',blank:'recetó',hint:'recetar → él (past)',tip:'recetar=to prescribe. recetó=prescribed (indefinido). Very common medical verb.'},
+{type:'fill',badge:'gram',rule:'doler - te',q:'¿Te ___ el estómago?',blank:'duele',hint:'doler → tú → te ___',tip:'te duele = your ... hurts. el estómago=singular → duele'},
+{type:'fill',badge:'gram',rule:'Pronombre OD - los',q:'Los análisis ya están. ___ tiene la enfermera.',blank:'Los',hint:'los análisis = masculine plural → ___',tip:'masculine plural → los. Los tiene = she has them.'},
+{type:'fill',badge:'voc',rule:'Body part',q:'Me duele ___. (the throat)',blank:'la garganta',hint:'throat = la ___',tip:'la garganta = the throat. Me duele la garganta = My throat hurts.'},
+{type:'fill',badge:'gram',rule:'doler - le',q:'A mi madre le ___ las rodillas.',blank:'duelen',hint:'doler → las rodillas (plural)',tip:'las rodillas=plural → le duelen. la rodilla = knee.'},
+{type:'fill',badge:'gram',rule:'Pronombre OD con infinitivo',q:'Necesito ___ ahora. (tomar + lo)',blank:'tomarlo',hint:'tomar + lo = ___',tip:'Attached to infinitive: tomarlo, verla, hacerlos. No space.'},
+{type:'fill',badge:'voc',rule:'Síntoma',q:'Tengo ___ de 38 grados. (fever)',blank:'fiebre',hint:'fever = ___',tip:'tener fiebre = to have a fever. 38 grados = 38 degrees Celsius.'},
+{type:'fill',badge:'gram',rule:'doler - nos',q:'Nos ___ la cabeza después del partido.',blank:'duele',hint:'doler → la cabeza (singular)',tip:'nos duele (singular body part). nos duelen (plural body parts).'},
+{type:'fill',badge:'voc',rule:'Pharmacy',q:'¿Tiene algo ___ el dolor de garganta?',blank:'para',hint:'for = ___',tip:'algo para = something for. ¿Tiene algo para...? = Do you have something for...?'},
+{type:'fill',badge:'gram',rule:'Pronombre OD - las',q:'Las pastillas son para la tos. ___ tomo por la noche.',blank:'Las',hint:'las pastillas = feminine plural → ___',tip:'feminine plural → las. Las tomo = I take them.'},
+{type:'ord',badge:'gram',rule:'doler estructura',q:'Order: My back hurts a lot.',words:['mucho.','Me','espalda','la','duele'],sentence:'Me duele mucho la espalda.',tip:'me duele + body part. mucho can go before or after the body part.'},
+{type:'ord',badge:'gram',rule:'Pronombre OD',q:'Order: The doctor has the X-ray. She reads it.',words:['tiene','médica','La','radiografía.','la','La','lee.'],sentence:'La médica tiene la radiografía. La lee.',tip:'la radiografía → la (feminine). La lee = she reads it.'},
+{type:'ord',badge:'voc',rule:'At the doctor',q:'Order: I have a fever and my throat hurts.',words:['garganta.','tengo','Me','y','fiebre','la','duele'],sentence:'Tengo fiebre y me duele la garganta.',tip:'Two common symptoms combined. fiebre=fever, me duele la garganta=my throat hurts.'},
+{type:'ord',badge:'gram',rule:'doler - plural',q:'Order: His knees hurt.',words:['rodillas.','le','las','duelen','A','él'],sentence:'A él le duelen las rodillas.',tip:'A él le duelen = his ... hurt. las rodillas=plural → duelen.'},
+{type:'ord',badge:'gram',rule:'Pronombre OD con infinitivo',q:'Order: I have the pills. I need to take them.',words:['tengo','tomarlas.','pastillas.','Necesito','Las'],sentence:'Tengo las pastillas. Necesito tomarlas.',tip:'tomarlas = tomar + las (attached to infinitive). las pastillas = feminine plural.'},
+{type:'ord',badge:'voc',rule:'Medical appointment',q:'Order: The doctor prescribed me rest and antibiotics.',words:['reposo','me','El','y','médico','antibióticos.','recetó'],sentence:'El médico me recetó reposo y antibióticos.',tip:'recetar = to prescribe. me recetó = prescribed me. reposo = rest.'},
+{type:'ord',badge:'gram',rule:'doler - ustedes',q:'Order: Does your head hurt? (to a group)',words:['la','a','duele','ustedes','¿Les','cabeza?'],sentence:'¿Les duele la cabeza a ustedes?',tip:'les duele = their/your(pl.) ... hurts. A ustedes at end for emphasis.'},
+{type:'ord',badge:'gram',rule:'OD pronoun - position',q:'Order: I have the medicine but I don\'t want to take it.',words:['quiero','pero','tengo','no','medicamento','tomarlo.','El'],sentence:'Tengo el medicamento pero no quiero tomarlo.',tip:'tomarlo = tomar + lo. With no quiero + infinitive, pronoun attaches to infinitive.'},
+{type:'ord',badge:'voc',rule:'Pharmacy',q:'Order: Do you have something for a headache?',words:['cabeza?','algo','de','¿Tiene','dolor','para','el'],sentence:'¿Tiene algo para el dolor de cabeza?',tip:'dolor de cabeza = headache. ¿Tiene algo para...? = Do you have something for...?'},
+{type:'ord',badge:'gram',rule:'doler + OD',q:'Order: My eyes hurt. I need to rest them.',words:['duelen','descansar','Me','necesito','ojos.','los','Los'],sentence:'Me duelen los ojos. Necesito descansarlos.',tip:'me duelen los ojos (plural). descansarlos = descansar + los.'}
+]},
+
+{id:'a2_travel',icon:'✈️',name:'Travel & Transport',sub:'Viajes · futuro próximo · preposiciones',color:'#74c0fc',
+tags:[['gram','Futuro próximo'],['gram','Prepositions'],['voc','Travel']],
+exercises:[
+{type:'mc',badge:'gram',rule:'Futuro próximo - formación',q:'How is the near future formed?',opts:['ser + infinitivo','ir + a + infinitivo','estar + infinitivo','haber + participio'],correct:1,tip:'Futuro próximo = ir + a + infinitivo. Voy a viajar = I am going to travel.'},
+{type:'mc',badge:'gram',rule:'Futuro próximo - yo',q:'"I am going to buy a ticket" in Spanish:',opts:['Compro un billete.','Voy comprar un billete.','Voy a comprar un billete.','Voy a compro un billete.'],correct:2,tip:'voy a + infinitivo. voy a comprar = I am going to buy.'},
+{type:'mc',badge:'voc',rule:'Transport vocabulary',q:'What is "el tren de alta velocidad"?',opts:['local train','night train','high-speed train','freight train'],correct:2,tip:'tren de alta velocidad=high-speed train (Mexico: tren, Spain: AVE) · tren local · tren nocturno'},
+{type:'mc',badge:'gram',rule:'Futuro próximo - ella',q:'Complete: Ella ___ en un hotel de lujo.',opts:['va a quedarse','va quedarse','va a queda','se va quedando'],correct:0,tip:'va a + infinitivo. quedarse=to stay. va a quedarse = she is going to stay.'},
+{type:'mc',badge:'gram',rule:'Preposiciones de lugar',q:'"The airport is between the city and the highway" uses:',opts:['El aeropuerto está cerca de.','El aeropuerto está entre la ciudad y la autopista.','El aeropuerto está lejos de.','El aeropuerto está debajo de.'],correct:1,tip:'entre A y B = between A and B. Key preposition for describing location.'},
+{type:'mc',badge:'voc',rule:'At the airport',q:'What does "facturar el equipaje" mean?',opts:['to collect luggage','to pack your bags','to check in luggage','to pay for excess baggage'],correct:2,tip:'facturar el equipaje=check in luggage · recoger el equipaje=collect luggage · exceso de equipaje=excess baggage'},
+{type:'mc',badge:'gram',rule:'Futuro próximo - negative',q:'"We are not going to travel this year" uses:',opts:['No viajamos este año.','No vamos a viajar este año.','No vamos viajar este año.','No iremos viajar este año.'],correct:1,tip:'Negative futuro próximo: No + vamos/voy/vas... + a + infinitivo.'},
+{type:'mc',badge:'gram',rule:'Preposiciones - por vs para',q:'"I travel for work" uses:',opts:['Viajo por trabajo.','Viajo para trabajo.','Viajo para el trabajo.','Viajo por el trabajar.'],correct:0,tip:'por = reason/cause. para = purpose/destination. Viajo por trabajo = I travel because of/for work.'},
+{type:'mc',badge:'voc',rule:'Booking vocabulary',q:'What is "hacer una reserva"?',opts:['to cancel a booking','to make a booking/reservation','to check availability','to confirm a booking'],correct:1,tip:'hacer una reserva=make a reservation · cancelar=cancel · confirmar=confirm · disponibilidad=availability'},
+{type:'mc',badge:'gram',rule:'Futuro próximo - ustedes',q:'Complete: ¿Qué ___ durante las vacaciones?',opts:['van hacer','van a hacer','van haciendo','van hecho'],correct:1,tip:'ustedes van a + infinitivo. ¿Qué van a hacer? = What are you going to do?'},
+{type:'mc',badge:'voc',rule:'Travel documents',q:'What is "el pasaporte"?',opts:['boarding pass','visa','passport','identity card'],correct:2,tip:'el pasaporte(passport) · la visa(visa) · la tarjeta de embarque(boarding pass) · el DNI/credencial(ID card)'},
+{type:'mc',badge:'gram',rule:'Preposiciones - en/a',q:'"I arrive IN Mexico City" uses:',opts:['Llego a la Ciudad de México.','Llego en la Ciudad de México.','Llego para la Ciudad de México.','Llego desde la Ciudad de México.'],correct:0,tip:'llegar A + city/place = to arrive AT/IN. llegar en = to arrive BY (transport). Llego a México / Llego en avión.'},
+{type:'mc',badge:'voc',rule:'Transport - verbs',q:'What does "hacer escala" mean?',opts:['to miss a flight','to make a stopover','to board the plane','to land'],correct:1,tip:'hacer escala=make a stopover · embarcar=board · aterrizar=land · despegar=take off · perder el vuelo=miss the flight'},
+{type:'mc',badge:'gram',rule:'Futuro próximo - planes',q:'Which sentence expresses a future plan?',opts:['Ayer fui a la playa.','Voy a visitar México el próximo mes.','Estoy visitando México ahora.','Visito México normalmente.'],correct:1,tip:'el próximo mes/año/verano = next month/year/summer. Voy a + infinitivo for plans.'},
+{type:'mc',badge:'gram',rule:'Preposiciones - desde/hasta',q:'"The train goes FROM Guadalajara TO Mexico City":',opts:['El tren va entre Guadalajara y CDMX.','El tren va desde Guadalajara hasta CDMX.','El tren va de Guadalajara en CDMX.','El tren va por Guadalajara a CDMX.'],correct:1,tip:'desde...hasta = from...to (distance/time). Desde Guadalajara hasta CDMX.'},
+{type:'mc',badge:'voc',rule:'Accommodation',q:'What is "el alojamiento"?',opts:['transport','food','accommodation','entertainment'],correct:2,tip:'el alojamiento=accommodation · el transporte=transport · el hospedaje=lodging · la estancia=stay'},
+{type:'mc',badge:'gram',rule:'Para - destination',q:'"A ticket TO Oaxaca" uses:',opts:['Un billete por Oaxaca.','Un billete de Oaxaca.','Un billete para Oaxaca.','Un billete desde Oaxaca.'],correct:2,tip:'para + destination: un boleto para Oaxaca. In Mexico: boleto (not billete).'},
+{type:'mc',badge:'voc',rule:'At the station',q:'"¿De qué andén sale el tren?" means:',opts:['When does the train arrive?','From which platform does the train leave?','How much does the train ticket cost?','Where is the train station?'],correct:1,tip:'andén=platform · sale=leaves · llega=arrives. ¿De qué andén sale? = Which platform does it leave from?'},
+{type:'mc',badge:'gram',rule:'Futuro próximo vs presente',q:'Which expresses an intention for tomorrow?',opts:['Mañana trabajo.','Mañana voy a trabajar.','Mañana estoy trabajando.','Mañana trabajo siempre.'],correct:1,tip:'Both can express the future but voy a trabajar is more clearly intentional/planned.'},
+{type:'mc',badge:'voc',rule:'Travel - problems',q:'What is "perder el vuelo"?',opts:['to land','to book a flight','to miss the flight','to cancel the flight'],correct:2,tip:'perder el vuelo=miss the flight · cancelar=cancel · retrasar=delay · el vuelo está retrasado=the flight is delayed'},
+{type:'fill',badge:'gram',rule:'Futuro próximo - yo',q:'Voy a ___ a Cancún el próximo verano. (travel)',blank:'viajar',hint:'ir + a + ___',tip:'ir + a + infinitivo. viajar = to travel.'},
+{type:'fill',badge:'gram',rule:'Futuro próximo - ella',q:'Ella ___ a viajar sola por primera vez.',blank:'va',hint:'ir → ella ___',tip:'ella va a + infinitivo. va a viajar = she is going to travel.'},
+{type:'fill',badge:'voc',rule:'Transport',q:'Necesito ___ el equipaje antes de embarcar. (check in)',blank:'facturar',hint:'to check in luggage = ___',tip:'facturar el equipaje = to check in luggage.'},
+{type:'fill',badge:'gram',rule:'Preposición - a',q:'El avión llega ___ la Ciudad de México a las diez.',blank:'a',hint:'arrives IN/AT = ___',tip:'llegar a + city/destination. llegar a = to arrive at/in.'},
+{type:'fill',badge:'gram',rule:'Futuro próximo - nosotros',q:'Nosotros ___ a hacer una excursión mañana.',blank:'vamos',hint:'ir → nosotros ___',tip:'nosotros vamos a + infinitivo = we are going to...'},
+{type:'fill',badge:'voc',rule:'At the airport',q:'Por favor muestre su tarjeta de ___. (boarding)',blank:'embarque',hint:'boarding pass = tarjeta de ___',tip:'tarjeta de embarque = boarding pass. Muestre = show (formal imperative).'},
+{type:'fill',badge:'gram',rule:'Preposición - desde/hasta',q:'El vuelo es ___ las diez hasta las dos.',blank:'desde',hint:'from ... to = ___ ... hasta',tip:'desde...hasta = from...to. desde las diez hasta las dos = from ten to two.'},
+{type:'fill',badge:'gram',rule:'Futuro próximo - negative',q:'No ___ a llegar a tiempo si no salimos ya.',blank:'vamos',hint:'no + ir → nosotros ___',tip:'No vamos a + infinitivo = We are not going to...'},
+{type:'fill',badge:'voc',rule:'Booking',q:'Quiero ___ una reserva para dos personas. (make)',blank:'hacer',hint:'to make a reservation = ___ una reserva',tip:'hacer una reserva = to make a reservation.'},
+{type:'fill',badge:'gram',rule:'Para - purpose',q:'Estudio español ___ viajar a México.',blank:'para',hint:'in order to = ___',tip:'para + infinitivo = in order to. Estudio para viajar = I study to travel.'},
+{type:'fill',badge:'voc',rule:'Transport verbs',q:'El avión va a ___ con dos horas de retraso. (depart)',blank:'despegar',hint:'to take off = ___',tip:'despegar=take off · aterrizar=land · embarcar=board.'},
+{type:'fill',badge:'gram',rule:'Futuro próximo - ellos',q:'Mis amigos ___ a visitarme el próximo mes.',blank:'van',hint:'ir → ellos ___',tip:'ellos van a + infinitivo. van a visitarme = they are going to visit me.'},
+{type:'fill',badge:'voc',rule:'Travel documents',q:'Necesita usted el ___ para viajar al extranjero.',blank:'pasaporte',hint:'passport = ___',tip:'el pasaporte = the passport. al extranjero = abroad.'},
+{type:'fill',badge:'gram',rule:'Preposición - por',q:'Viajamos ___ todo el país en autobús.',blank:'por',hint:'through/around = ___',tip:'por = through, around, along. Viajamos por todo el país = We travelled all around the country.'},
+{type:'fill',badge:'voc',rule:'At the station',q:'El tren sale del andén ___. (three)',blank:'tres',hint:'three = ___',tip:'el andén tres = platform three. Andén = platform (Mexico/Spain).'},
+{type:'ord',badge:'gram',rule:'Futuro próximo',q:'Order: Next summer I am going to travel to Europe.',words:['a','voy','Europa.','el','próximo','a','verano','viajar'],sentence:'El próximo verano voy a viajar a Europa.',tip:'El próximo verano = Next summer. voy a viajar = I am going to travel.'},
+{type:'ord',badge:'gram',rule:'Futuro próximo - pregunta',q:'Order: What are you going to do on your holidays?',words:['vas','¿Qué','en','vacaciones?','a','tus','hacer'],sentence:'¿Qué vas a hacer en tus vacaciones?',tip:'¿Qué vas a hacer? = What are you going to do? en tus vacaciones = on your holidays.'},
+{type:'ord',badge:'voc',rule:'At the airport',q:'Order: I need to check in my luggage before boarding.',words:['facturar','embarcar.','el','antes','Necesito','de','equipaje'],sentence:'Necesito facturar el equipaje antes de embarcar.',tip:'antes de + infinitivo = before doing. facturar el equipaje = check in luggage.'},
+{type:'ord',badge:'gram',rule:'Desde/hasta',q:'Order: The bus goes from Puebla to Oaxaca.',words:['desde','el','hasta','Puebla','Oaxaca.','autobús','Va'],sentence:'El autobús va desde Puebla hasta Oaxaca.',tip:'desde...hasta = from...to. Used for routes and distances.'},
+{type:'ord',badge:'gram',rule:'Futuro próximo negativo',q:'Order: We are not going to take the plane, we prefer the train.',words:['preferimos','vamos','No','avión,','el','el','tren.','a','tomar'],sentence:'No vamos a tomar el avión, preferimos el tren.',tip:'No vamos a + infinitivo. preferimos = we prefer (present simple).'},
+{type:'ord',badge:'voc',rule:'Booking',q:'Order: I want to make a reservation for two people for Friday.',words:['para','reserva','Quiero','personas','el','dos','hacer','viernes.','una'],sentence:'Quiero hacer una reserva para dos personas el viernes.',tip:'hacer una reserva = to make a reservation. para + people + date.'},
+{type:'ord',badge:'gram',rule:'Para - destino',q:'Order: Two tickets to Guadalajara, please.',words:['para','favor.','dos','por','boletos','Guadalajara,'],sentence:'Dos boletos para Guadalajara, por favor.',tip:'boletos para + destination. In Mexico: boleto (Spain: billete).'},
+{type:'ord',badge:'gram',rule:'Futuro próximo - planes',q:'Order: This weekend we are going to visit the Zócalo.',words:['vamos','el','el','Este','visitar','Zócalo.','a','fin','semana','de'],sentence:'Este fin de semana vamos a visitar el Zócalo.',tip:'Este fin de semana = this weekend. vamos a visitar = we are going to visit.'},
+{type:'ord',badge:'voc',rule:'Flight problem',q:'Order: Our flight is delayed by three hours.',words:['de','horas.','tres','vuelo','nuestro','retraso','Tiene'],sentence:'Nuestro vuelo tiene tres horas de retraso.',tip:'tener retraso = to be delayed. tres horas de retraso = three hours delay.'},
+{type:'ord',badge:'gram',rule:'Por vs para',q:'Order: I am travelling for work and I am going to be in Monterrey for three days.',words:['trabajo','tres','Viajo','Monterrey','por','por','voy','días.','y','a','estar','en'],sentence:'Viajo por trabajo y voy a estar en Monterrey por tres días.',tip:'por trabajo = for/because of work. por tres días = for three days (duration).'}
+]},
+
+{id:'a2_hotel',icon:'🏨',name:'Hotels & Restaurants',sub:'Hoteles · restaurantes · pretérito perfecto',color:'#f5c842',
+tags:[['gram','Pretérito perfecto'],['voc','Hotels'],['voc','Restaurants']],
+exercises:[
+{type:'mc',badge:'gram',rule:'Pretérito perfecto - formación',q:'How is the pretérito perfecto formed?',opts:['estar + participio','ser + participio','haber + participio','tener + participio'],correct:2,tip:'Pretérito perfecto = haber + participio. He comido / Has viajado / Ha llegado.'},
+{type:'mc',badge:'gram',rule:'Participio regular - ar',q:'What is the participio of "viajar"?',opts:['viajado','viajando','viajar','viajó'],correct:0,tip:'-ar verbs → -ado: viajar→viajado, hablar→hablado, trabajar→trabajado'},
+{type:'mc',badge:'gram',rule:'Participio regular - er/ir',q:'What is the participio of "comer"?',opts:['comado','comiendo','comido','comió'],correct:2,tip:'-er/-ir verbs → -ido: comer→comido, vivir→vivido, beber→bebido'},
+{type:'mc',badge:'gram',rule:'Pretérito perfecto - uso',q:'When do you use pretérito perfecto?',opts:['for historical events','for actions completed in a past period still connected to now','for habits in the past','for ongoing past actions'],correct:1,tip:'Perfecto: actions in periods still connected to now (hoy, este año, esta semana, alguna vez).'},
+{type:'mc',badge:'voc',rule:'Hotel vocabulary',q:'What is "el check-in"?',opts:['to check out','to register/check in','to make a complaint','to request a room'],correct:1,tip:'el check-in / registro=check-in · el check-out / salida=check-out · la recepción=reception'},
+{type:'mc',badge:'gram',rule:'Participios irregulares',q:'What is the participio of "hacer"?',opts:['hacido','hecho','hacido','haciendo'],correct:1,tip:'Irregular participios: hacer→hecho · ver→visto · escribir→escrito · abrir→abierto · volver→vuelto'},
+{type:'mc',badge:'gram',rule:'Pretérito perfecto - yo',q:'"I have never eaten sushi" in Spanish:',opts:['No comí nunca sushi.','Nunca he comido sushi.','No haber comido sushi.','Nunca comido sushi.'],correct:1,tip:'alguna vez/nunca + pretérito perfecto. Nunca he comido = I have never eaten.'},
+{type:'mc',badge:'voc',rule:'Hotel complaints',q:'What does "la habitación no está limpia" mean?',opts:['The room is too small','The room is not clean','The room is noisy','The room is too dark'],correct:1,tip:'limpia(clean) · sucia(dirty) · ruidosa(noisy) · pequeña(small) · oscura(dark)'},
+{type:'mc',badge:'gram',rule:'Pretérito perfecto - tú',q:'Complete: ¿___ visitado el mercado?',opts:['He','Has','Ha','Han'],correct:1,tip:'tú → has. ¿Has visitado? = Have you visited? Very common question structure.'},
+{type:'mc',badge:'gram',rule:'Participio - ver/volver',q:'What is the participio of "volver"?',opts:['volvido','vuelto','volviendo','volvió'],correct:1,tip:'Irregular: volver→vuelto · poner→puesto · romper→roto · morir→muerto · escribir→escrito'},
+{type:'mc',badge:'voc',rule:'Restaurant - ordering',q:'What does "el menú del día" include?',opts:['only a main course','starter, main and dessert','only drinks','à la carte dishes'],correct:1,tip:'El menú del día typically includes: entrante/sopa + plato principal + postre + bebida. Very affordable!'},
+{type:'mc',badge:'gram',rule:'Pretérito perfecto - alguna vez',q:'"Have you ever been to Mexico?" uses:',opts:['¿Fuiste alguna vez a México?','¿Has ido alguna vez a México?','¿Ibas alguna vez a México?','¿Vas alguna vez a México?'],correct:1,tip:'alguna vez (ever) + pretérito perfecto. ¿Has ido alguna vez? = Have you ever been?'},
+{type:'mc',badge:'voc',rule:'Hotel services',q:'What is "el servicio de habitaciones"?',opts:['room cleaning','room service','room key','room number'],correct:1,tip:'servicio de habitaciones=room service · limpieza de habitación=room cleaning · llave/tarjeta de habitación=room key'},
+{type:'mc',badge:'gram',rule:'Pretérito perfecto - nosotros',q:'Complete: Nosotros ___ en este hotel antes.',opts:['hemos estado','habemos estado','hemos estamos','han estado'],correct:0,tip:'nosotros → hemos. hemos estado = we have been/stayed. estar en un hotel = to stay at a hotel.'},
+{type:'mc',badge:'gram',rule:'Participio - escribir/abrir',q:'What is the participio of "abrir"?',opts:['abrido','abriendo','abierto','abrió'],correct:2,tip:'abrir→abierto · escribir→escrito · descubrir→descubierto · cubrir→cubierto'},
+{type:'mc',badge:'voc',rule:'Restaurant - complaints',q:'What does "¿Me puede traer la cuenta?" mean?',opts:['Can I see the menu?','Can you bring the bill?','Can I pay by card?','Is service included?'],correct:1,tip:'¿Me puede traer...? = Can you bring me...? la cuenta=the bill. Very polite request form.'},
+{type:'mc',badge:'gram',rule:'Pretérito perfecto - ya/todavía no',q:'"I haven\'t tried it yet" uses:',opts:['Ya lo he probado.','Todavía no lo he probado.','No lo probaré todavía.','Nunca lo pruebo.'],correct:1,tip:'todavía no + pretérito perfecto = not yet. ya + perfecto = already. Todavía no lo he probado.'},
+{type:'mc',badge:'voc',rule:'Hotel - types',q:'What is "el hostal"?',opts:['luxury hotel','guesthouse/hostel','budget hotel','boutique hotel'],correct:1,tip:'el hostal/la pensión=guesthouse · el hotel de lujo=luxury hotel · el hotel boutique=boutique hotel · el albergue=youth hostel'},
+{type:'mc',badge:'gram',rule:'Pretérito perfecto - ellos',q:'Complete: Los turistas ___ el museo esta mañana.',opts:['han visitado','habían visitado','hayan visitado','han visitando'],correct:0,tip:'ellos/ellas/ustedes → han. esta mañana (this morning, still today) → perfecto.'},
+{type:'mc',badge:'gram',rule:'Perfecto - tiempo presente conectado',q:'Which time marker uses perfecto?',opts:['ayer','en 1990','esta semana','cuando era niño'],correct:2,tip:'esta semana/este mes/este año/hoy/esta mañana → perfecto. ayer/el año pasado/en 1990 → indefinido.'},
+{type:'fill',badge:'gram',rule:'Pretérito perfecto - yo',q:'Este año he ___ tres países. (visit)',blank:'visitado',hint:'visitar → participio: visit___',tip:'visitar → visitado (-ar → -ado). He visitado = I have visited.'},
+{type:'fill',badge:'gram',rule:'Participio irregular - hacer',q:'¿Has ___ la reserva? (make)',blank:'hecho',hint:'hacer → participio irregular',tip:'hacer → hecho (irregular). ¿Has hecho la reserva? = Have you made the reservation?'},
+{type:'fill',badge:'voc',rule:'Hotel',q:'La habitación tiene una cama doble y ___ privado. (bathroom)',blank:'baño',hint:'bathroom = ___',tip:'baño privado = private bathroom. el baño=bathroom, la cama doble=double bed.'},
+{type:'fill',badge:'gram',rule:'Pretérito perfecto - tú',q:'¿___ probado los tacos de canasta?',blank:'Has',hint:'haber → tú ___',tip:'tú → has. ¿Has probado? = Have you tried? Common question for recommendations.'},
+{type:'fill',badge:'gram',rule:'Participio - comer',q:'Hoy hemos ___ en el mejor restaurante de la ciudad.',blank:'comido',hint:'comer → participio: com___',tip:'comer → comido (-er → -ido). hemos comido = we have eaten.'},
+{type:'fill',badge:'voc',rule:'Restaurant',q:'¿Nos trae la ___, por favor? (bill)',blank:'cuenta',hint:'bill = la ___',tip:'la cuenta = the bill. ¿Nos trae la cuenta? = Can you bring us the bill?'},
+{type:'fill',badge:'gram',rule:'Participio irregular - ver',q:'No he ___ esa película todavía.',blank:'visto',hint:'ver → participio irregular',tip:'ver → visto (irregular). No he visto = I haven\'t seen.'},
+{type:'fill',badge:'gram',rule:'Pretérito perfecto - nosotros',q:'Esta semana ___ trabajado mucho.',blank:'hemos',hint:'haber → nosotros ___',tip:'nosotros → hemos. esta semana → perfecto (connected to present week).'},
+{type:'fill',badge:'voc',rule:'Hotel complaint',q:'La habitación está muy ___. ¿Puede darme otra? (noisy)',blank:'ruidosa',hint:'noisy = ___',tip:'ruidosa=noisy · sucia=dirty · pequeña=small · fría=cold.'},
+{type:'fill',badge:'gram',rule:'Participio irregular - escribir',q:'¿Has ___ tu nombre en el registro?',blank:'escrito',hint:'escribir → participio irregular',tip:'escribir → escrito (irregular). ¿Has escrito? = Have you written?'},
+{type:'fill',badge:'gram',rule:'Pretérito perfecto - alguna vez',q:'¿Has ___ alguna vez en un hotel de cinco estrellas?',blank:'estado',hint:'estar → participio: est___',tip:'estar → estado (-ar → -ado but irregular: it\'s regular actually). ¿Has estado? = Have you stayed/been?'},
+{type:'fill',badge:'voc',rule:'Hotel services',q:'El hotel incluye ___ en la habitación. (room service)',blank:'servicio de habitaciones',hint:'room service = ___ de ___',tip:'servicio de habitaciones = room service. Included in the rate.'},
+{type:'fill',badge:'gram',rule:'Participio - abrir',q:'Han ___ el restaurante a las nueve.',blank:'abierto',hint:'abrir → participio irregular',tip:'abrir → abierto (irregular). Han abierto = They have opened.'},
+{type:'fill',badge:'voc',rule:'Restaurant - menu',q:'El ___ del día incluye sopa, plato fuerte y postre.',blank:'menú',hint:'set menu = ___',tip:'el menú del día = set menu. plato fuerte=main course (Mexico). postre=dessert.'},
+{type:'fill',badge:'gram',rule:'Todavía no',q:'Todavía no ___ llegado los otros huéspedes.',blank:'han',hint:'haber → ellos ___',tip:'ellos/ellas/ustedes → han. todavía no han llegado = they haven\'t arrived yet.'},
+{type:'ord',badge:'gram',rule:'Pretérito perfecto',q:'Order: This year I have visited five countries.',words:['visitado','países.','Este','cinco','año','he'],sentence:'Este año he visitado cinco países.',tip:'este año → perfecto. he visitado = I have visited.'},
+{type:'ord',badge:'gram',rule:'Alguna vez',q:'Order: Have you ever eaten real Mexican food?',words:['comida','¿Has','alguna','mexicana','comido','vez','auténtica?'],sentence:'¿Has comido alguna vez comida mexicana auténtica?',tip:'alguna vez goes after the participio OR at the end. ¿Has comido alguna vez...?'},
+{type:'ord',badge:'voc',rule:'Hotel check-in',q:'Order: Good evening. I have a reservation for two nights.',words:['noches.','noches','tengo','dos','Buenas','una','para','reserva'],sentence:'Buenas noches. Tengo una reserva para dos noches.',tip:'Buenas noches = Good evening. Tengo una reserva para = I have a reservation for.'},
+{type:'ord',badge:'gram',rule:'Participios irregulares',q:'Order: We have already opened the wine.',words:['abierto','hemos','Ya','vino.','el'],sentence:'Ya hemos abierto el vino.',tip:'ya (already) + perfecto. hemos abierto = we have opened (abrir→abierto).'},
+{type:'ord',badge:'gram',rule:'Todavía no',q:'Order: They haven\'t arrived at the hotel yet.',words:['llegado','todavía','Han','no','hotel.','al'],sentence:'Todavía no han llegado al hotel.',tip:'todavía no + han + participio = haven\'t ... yet. al hotel = a + el hotel.'},
+{type:'ord',badge:'voc',rule:'Restaurant',q:'Order: Excuse me, can you bring us the bill please?',words:['traer','por','Disculpe,','nos','la','favor?','puede','cuenta'],sentence:'Disculpe, ¿puede traernos la cuenta por favor?',tip:'traernos = traer + nos. Disculpe = Excuse me (formal).'},
+{type:'ord',badge:'gram',rule:'Perfecto - experiencia',q:'Order: Have you ever stayed in a five-star hotel?',words:['hotel','estado','alguna','de','¿Has','cinco','vez','en','estrellas?','un'],sentence:'¿Has estado alguna vez en un hotel de cinco estrellas?',tip:'¿Has estado alguna vez en...? = Have you ever stayed in...?'},
+{type:'ord',badge:'gram',rule:'Perfecto hoy',q:'Order: Today we have eaten the best tacos in the city.',words:['tacos','Hoy','ciudad.','mejores','hemos','los','de','comido','la'],sentence:'Hoy hemos comido los mejores tacos de la ciudad.',tip:'hoy → perfecto. los mejores = the best. de la ciudad = in the city.'},
+{type:'ord',badge:'voc',rule:'Hotel complaint',q:'Order: The room is not clean. Can you change it?',words:['habitación','¿Pueden','no','La','cambiarla?','está','limpia.'],sentence:'La habitación no está limpia. ¿Pueden cambiarla?',tip:'cambiarla = cambiar + la (la habitación). ¿Pueden? = Can you? (formal plural)'},
+{type:'ord',badge:'gram',rule:'Participio - hacer/ver',q:'Order: I have seen the room and it\'s perfect. I have done the check-in.',words:['perfecto.','he','habitación','La','el','check-in.','visto','y','es','He','hecho'],sentence:'He visto la habitación y es perfecta. He hecho el check-in.',tip:'ver→visto, hacer→hecho (both irregular). He visto = I have seen, He hecho = I have done.'}
+]},
+
+{id:'a2_freetime',icon:'🎉',name:'Free Time & Celebrations',sub:'Tiempo libre · comparativas · condicional tipo 1',color:'#a29bfe',
+tags:[['gram','Comparatives'],['gram','Conditional type 1'],['voc','Celebrations']],
+exercises:[
+{type:'mc',badge:'gram',rule:'Comparativas - más que',q:'"Spanish is more difficult than English" uses:',opts:['El español es muy difícil que el inglés.','El español es más difícil que el inglés.','El español es más difícil como el inglés.','El español es más difícil del inglés.'],correct:1,tip:'más + adjective + que = more ... than. El español es más difícil que el inglés.'},
+{type:'mc',badge:'gram',rule:'Comparativas - menos que',q:'"Tennis is less popular than football" uses:',opts:['El tenis es menos popular que el fútbol.','El tenis es más popular que el fútbol.','El tenis es menos popular del fútbol.','El tenis es menos que popular el fútbol.'],correct:0,tip:'menos + adjective + que = less ... than.'},
+{type:'mc',badge:'gram',rule:'Comparativas - tan como',q:'"She is as tall as her mother" uses:',opts:['Ella es más alta que su madre.','Ella es igual alta que su madre.','Ella es tan alta como su madre.','Ella es tan alta que su madre.'],correct:2,tip:'tan + adjective + como = as ... as. Ella es tan alta como su madre.'},
+{type:'mc',badge:'gram',rule:'Condicional tipo 1 - si + presente',q:'How is conditional type 1 formed?',opts:['si + imperfecto + condicional','si + presente + futuro','si + presente + presente','si + futuro + futuro'],correct:1,tip:'Tipo 1: Si + presente indicativo + futuro. Si estudio, aprobaré = If I study, I will pass.'},
+{type:'mc',badge:'voc',rule:'Celebrations vocabulary',q:'What is "el Día de Muertos"?',opts:['Halloween','Christmas','Day of the Dead','Easter'],correct:2,tip:'El Día de Muertos (Nov 1-2) is a Mexican celebration honoring deceased family members. Very important culturally!'},
+{type:'mc',badge:'gram',rule:'Condicional tipo 1 - ejemplo',q:'"If it rains, we will stay home" uses:',opts:['Si llueve, nos quedamos en casa.','Si llueve, nos quedaremos en casa.','Si lloverá, nos quedaremos en casa.','Si llueve, nos quedaríamos en casa.'],correct:1,tip:'Si + presente (llueve) + futuro (quedaremos). Both are correct but the future form is more natural.'},
+{type:'mc',badge:'gram',rule:'Superlativo',q:'"The most beautiful city" in Spanish:',opts:['la ciudad muy bella','la ciudad más bella','la ciudad bella más','la ciudad bellísima'],correct:1,tip:'el/la más + adjective = the most. la ciudad más bella. Or use -ísimo/a for superlative feeling: bellísima.'},
+{type:'mc',badge:'voc',rule:'Free time activities',q:'What does "quedar con alguien" mean?',opts:['to meet someone (arranged)','to stay with someone','to agree with someone','to leave someone'],correct:0,tip:'quedar con alguien = to arrange to meet someone. ¿Quedamos mañana? = Shall we meet tomorrow?'},
+{type:'mc',badge:'gram',rule:'Comparativas irregulares',q:'What is the comparative of "bueno"?',opts:['más bueno','muy bueno','mejor','más bien'],correct:2,tip:'Irregular comparatives: bueno→mejor(better) · malo→peor(worse) · grande→mayor(bigger/older) · pequeño→menor(smaller/younger)'},
+{type:'mc',badge:'gram',rule:'Condicional tipo 1 - si no',q:'"If you don\'t hurry, you\'ll miss the bus" uses:',opts:['Si no te das prisa, pierdes el autobús.','Si no te das prisa, perderás el autobús.','Si no te darás prisa, perderás el autobús.','Si no te darías prisa, perderás el autobús.'],correct:1,tip:'Si no + presente + futuro. perderás = you will miss (futuro of perder).'},
+{type:'mc',badge:'voc',rule:'Celebrations - vocabulary',q:'What is "brindar" at a celebration?',opts:['to dance','to toast/raise a glass','to sing','to give a gift'],correct:1,tip:'brindar=to toast · bailar=to dance · cantar=to sing · regalar=to give a gift · celebrar=to celebrate'},
+{type:'mc',badge:'gram',rule:'Tan...como - negative',q:'"The film was not as good as the book" uses:',opts:['La película fue mejor que el libro.','La película no fue tan buena como el libro.','La película fue menos buena que el libro.','La película no fue tan buena que el libro.'],correct:1,tip:'No fue tan buena como = it was not as good as. tan...como for equality.'},
+{type:'mc',badge:'voc',rule:'Free time - invitations',q:'How do you invite someone to your birthday party?',opts:['¿Puedes ir al cine conmigo?','¿Vienes a mi fiesta de cumpleaños?','¿Quedamos para cenar?','¿Te gusta mi fiesta?'],correct:1,tip:'¿Vienes a...? = Do you want to come to...? (informal invitation). ¿Puedes venir a...? is also very common.'},
+{type:'mc',badge:'gram',rule:'Condicional tipo 1 - resultado',q:'Complete: Si comes bien, ___.',opts:['estarías sano.','estás sano.','estarás sano.','estabas sano.'],correct:2,tip:'Si + presente → futuro. estarás = you will be (futuro of estar).'},
+{type:'mc',badge:'gram',rule:'Comparativas - cantidades',q:'"There are more people here than yesterday" uses:',opts:['Hay más gente aquí como ayer.','Hay más gente aquí de ayer.','Hay más gente aquí que ayer.','Hay gente más aquí que ayer.'],correct:2,tip:'más/menos + noun + que. Hay más gente que ayer = There are more people than yesterday.'},
+{type:'mc',badge:'voc',rule:'Mexican celebrations',q:'What is "la piñata"?',opts:['a traditional Mexican food','a colorful container filled with sweets, broken at parties','a type of Mexican music','a traditional dance'],correct:1,tip:'La piñata is a decorated container filled with sweets/fruit, broken with a stick at parties. Very common at posadas and birthdays!'},
+{type:'mc',badge:'gram',rule:'Superlativo con de',q:'"The best restaurant in the city" uses:',opts:['el mejor restaurante de la ciudad','el restaurante más bueno de la ciudad','el restaurante mejor en la ciudad','el más mejor restaurante de la ciudad'],correct:0,tip:'el/la mejor/peor + noun + de + place. el mejor restaurante de la ciudad.'},
+{type:'mc',badge:'voc',rule:'Accepting/refusing invitations',q:'How do you politely decline an invitation?',opts:['¡Qué buena idea!','Lo siento, no puedo. Tengo otro plan.','¡Claro que sí!','¿A qué hora?'],correct:1,tip:'Lo siento, no puedo = I\'m sorry, I can\'t. Tengo otro plan/compromiso = I have other plans.'},
+{type:'mc',badge:'gram',rule:'Condicional tipo 1 - if clause',q:'Complete: Si ___ tiempo, vendré a la fiesta.',opts:['tengo','tendré','tenía','tuviera'],correct:0,tip:'Si + presente indicativo (tengo) + futuro (vendré). NOT subjunctive for tipo 1!'},
+{type:'mc',badge:'gram',rule:'Comparativas - verbs',q:'"She studies more than her brother" uses:',opts:['Ella estudia más como su hermano.','Ella estudia más que su hermano.','Ella estudia más de su hermano.','Ella estudia más su hermano.'],correct:1,tip:'más que with verbs too. Ella estudia más que su hermano = She studies more than her brother.'},
+{type:'fill',badge:'gram',rule:'Comparativa - más que',q:'México es ___ grande que España.',blank:'más',hint:'more ... than = ___ ... que',tip:'más + adjective + que = more ... than. México es más grande que España.'},
+{type:'fill',badge:'gram',rule:'Comparativa - tan como',q:'El tren es ___ rápido como el avión en distancias cortas.',blank:'tan',hint:'as ... as = ___ ... como',tip:'tan + adjective + como = as ... as.'},
+{type:'fill',badge:'gram',rule:'Condicional tipo 1',q:'Si llueve mañana, no ___ a la playa. (go)',blank:'iremos',hint:'ir → futuro → nosotros',tip:'Si + presente → futuro. ir → futuro: iré/irás/irá/iremos/irán'},
+{type:'fill',badge:'gram',rule:'Comparativa irregular',q:'Este restaurante es ___ que el de ayer. (better)',blank:'mejor',hint:'better = ___',tip:'mejor = better (comparative of bueno). el mejor = the best (superlative).'},
+{type:'fill',badge:'voc',rule:'Celebrations',q:'En las fiestas mexicanas, la gente ___ y baila. (sings)',blank:'canta',hint:'cantar → ellos ___',tip:'cantar=to sing. En las fiestas la gente canta y baila = At parties people sing and dance.'},
+{type:'fill',badge:'gram',rule:'Condicional tipo 1 - yo',q:'Si tengo dinero, ___ a México. (travel)',blank:'viajaré',hint:'viajar → futuro → yo',tip:'yo → viajaré (futuro). Si tengo dinero, viajaré = If I have money, I will travel.'},
+{type:'fill',badge:'voc',rule:'Invitations',q:'¿___ a mi fiesta de cumpleaños el sábado? (Can you come)',blank:'Puedes venir',hint:'Can you come = ___',tip:'¿Puedes venir a...? = Can you come to...? A common informal invitation.'},
+{type:'fill',badge:'gram',rule:'Superlativo',q:'Es ___ película que he visto este año. (the best)',blank:'la mejor',hint:'the best (fem.) = ___',tip:'la mejor = the best (feminine). el mejor = masculine. lo mejor = the best thing.'},
+{type:'fill',badge:'voc',rule:'Celebrations - toast',q:'En Año Nuevo, brindamos con champán y decimos "___".',blank:'Salud',hint:'Cheers! = ___',tip:'¡Salud! = Cheers! / To your health! Very common toast in Mexico and Spain.'},
+{type:'fill',badge:'gram',rule:'Menos que',q:'El hostal es ___ caro que el hotel.',blank:'menos',hint:'less ... than = ___ ... que',tip:'menos + adjective + que = less ... than.'},
+{type:'fill',badge:'gram',rule:'Condicional tipo 1 - tú',q:'Si estudias todos los días, ___. (you will improve)',blank:'mejorarás',hint:'mejorar → futuro → tú',tip:'tú → mejorarás (futuro). Si estudias, mejorarás = If you study, you will improve.'},
+{type:'fill',badge:'voc',rule:'Free time',q:'¿___ con nosotros mañana para cenar? (Do you want to meet)',blank:'Quedas',hint:'quedar → tú ___',tip:'¿Quedas con nosotros? = Do you want to meet us? quedar = to arrange to meet.'},
+{type:'fill',badge:'gram',rule:'Condicional - si no',q:'Si no ___ rápido, llegaremos tarde. (walk)',blank:'caminamos',hint:'caminar → nosotros',tip:'Si no caminamos rápido = If we don\'t walk fast. si + presente → futuro.'},
+{type:'fill',badge:'voc',rule:'Celebrations - piñata',q:'Los niños ___ la piñata en las fiestas. (hit/break)',blank:'rompen',hint:'romper → ellos ___',tip:'romper la piñata = to break the piñata. rompen = they break.'},
+{type:'fill',badge:'gram',rule:'Tan como - negative',q:'Esta fiesta no es ___ grande como la del año pasado.',blank:'tan',hint:'as ... as (negative) = no es ___ ... como',tip:'no es tan... como = is not as... as. Equal comparison negative.'},
+{type:'ord',badge:'gram',rule:'Comparativa',q:'Order: Cancún is more beautiful than I thought.',words:['de','Cancún','es','pensaba.','lo','más','que','bonito'],sentence:'Cancún es más bonito de lo que pensaba.',tip:'más + adjective + de lo que + verb = more ... than I thought/expected.'},
+{type:'ord',badge:'gram',rule:'Condicional tipo 1',q:'Order: If you come to the party, you will have a great time.',words:['lo','pasarás','Si','a','la','vienes','genial.','fiesta,'],sentence:'Si vienes a la fiesta, lo pasarás genial.',tip:'Si + presente (vienes) + futuro (pasarás). lo pasarás genial = you will have a great time.'},
+{type:'ord',badge:'voc',rule:'Invitation',q:'Order: Do you want to come to my birthday party on Saturday?',words:['el','fiesta','¿Quieres','sábado?','cumpleaños','mi','a','venir','de'],sentence:'¿Quieres venir a mi fiesta de cumpleaños el sábado?',tip:'¿Quieres venir a...? = Do you want to come to...? fiesta de cumpleaños = birthday party.'},
+{type:'ord',badge:'gram',rule:'Tan como',q:'Order: Mexico City is as big as my whole country.',words:['como','La','es','México','mi','Ciudad','grande','país.','de','tan','todo'],sentence:'La Ciudad de México es tan grande como todo mi país.',tip:'tan + adjective + como = as ... as.'},
+{type:'ord',badge:'gram',rule:'Superlativo',q:'Order: The Zócalo is the most important square in Mexico.',words:['de','más','El','Zócalo','plaza','México.','importante','la','de','es'],sentence:'El Zócalo es la plaza más importante de México.',tip:'la + más + adjective = the most. de México = in Mexico (superlative uses de).'},
+{type:'ord',badge:'gram',rule:'Condicional tipo 1 negativo',q:'Order: If it doesn\'t stop raining, we won\'t go out.',words:['si','saldremos.','Para','de','lluvia,','la','no','no'],sentence:'Si no para la lluvia, no saldremos.',tip:'Si no + presente → futuro negative. saldremos = we will go out (salir → futuro).'},
+{type:'ord',badge:'voc',rule:'Declining invitation',q:'Order: I\'m sorry, I can\'t. I have other plans.',words:['Lo','otro','tengo','siento,','plan.','no','puedo.'],sentence:'Lo siento, no puedo. Tengo otro plan.',tip:'Lo siento = I\'m sorry. no puedo = I can\'t. Tengo otro plan = I have other plans.'},
+{type:'ord',badge:'gram',rule:'Comparativa irregular',q:'Order: My grandfather\'s health is worse than last year.',words:['peor','de','La','mi','que','abuelo','año','el','pasado.','salud','de','está'],sentence:'La salud de mi abuelo está peor que el año pasado.',tip:'peor = worse (comparative of malo). está peor que = is worse than.'},
+{type:'ord',badge:'gram',rule:'Condicional tipo 1 - plans',q:'Order: If we have time, we will visit the pyramids.',words:['tiempo,','Si','Teotihuacán.','visitaremos','tenemos','las','pirámides','de'],sentence:'Si tenemos tiempo, visitaremos las pirámides de Teotihuacán.',tip:'Si tenemos (presente) → visitaremos (futuro). de Teotihuacán = location.'},
+{type:'ord',badge:'voc',rule:'Toast',q:'Order: Let\'s raise our glasses and toast to the new year!',words:['Año','brindemos','por','Levantemos','copas','el','las','Nuevo!','y'],sentence:'¡Levantemos las copas y brindemos por el Año Nuevo!',tip:'¡Levantemos! = Let\'s raise! (nosotros imperative). brindemos por = let\'s toast to.'}
+]},
+
+{id:'a2_city',icon:'🏙️',name:'City & Countryside',sub:'Ciudad · campo · pretérito imperfecto',color:'#51cf66',
+tags:[['gram','Pretérito imperfecto'],['gram','Imperfecto vs indefinido'],['voc','City/Country']],
+exercises:[
+{type:'mc',badge:'gram',rule:'Pretérito imperfecto - formación ar',q:'What is the imperfecto of "vivir" for yo?',opts:['viví','vivía','viviera','viviendo'],correct:1,tip:'Imperfecto -ir: vivía/vivías/vivía/vivíamos/vivían. Endings: -ía/-ías/-ía/-íamos/-ían'},
+{type:'mc',badge:'gram',rule:'Pretérito imperfecto - uso',q:'When do you use imperfecto?',opts:['for completed actions in the past','for habits and repeated actions in the past','for a single past event','for future plans'],correct:1,tip:'Imperfecto: habits/routines in the past, descriptions, ongoing past actions, background info.'},
+{type:'mc',badge:'gram',rule:'Imperfecto - er verbs',q:'What is the imperfecto of "comer" for tú?',opts:['comiste','comías','comía','comeías'],correct:1,tip:'Imperfecto -er: comía/comías/comía/comíamos/comían. Same endings as -ir!'},
+{type:'mc',badge:'voc',rule:'City vocabulary',q:'What is "el ayuntamiento"?',opts:['post office','town hall','police station','fire station'],correct:1,tip:'el ayuntamiento(town hall) · correos(post office) · la comisaría(police station) · los bomberos(fire station)'},
+{type:'mc',badge:'gram',rule:'Imperfecto vs indefinido',q:'Which uses imperfecto?',opts:['Ayer fui al mercado.','De niño, iba al mercado con mi madre.','El año pasado viajé a México.','Me levanté a las siete.'],correct:1,tip:'De niño (as a child) → imperfecto for past habits. ayer/el año pasado + single action → indefinido.'},
+{type:'mc',badge:'gram',rule:'Imperfecto irregular - ser',q:'What is the imperfecto of "ser" for nosotros?',opts:['éramos','fuimos','seríamos','somos'],correct:0,tip:'ser is irregular in imperfecto: era/eras/era/éramos/eran. Only 3 irregular verbs: ser, ir, ver.'},
+{type:'mc',badge:'voc',rule:'Countryside vocabulary',q:'What is "el campo"?',opts:['city center','countryside/rural area','suburb','village'],correct:1,tip:'el campo=countryside · el pueblo=village/small town · la ciudad=city · las afueras=outskirts'},
+{type:'mc',badge:'gram',rule:'Imperfecto - soler',q:'"I used to go to the cinema every week" uses:',opts:['Fui al cine cada semana.','Iba al cine cada semana.','Voy al cine cada semana.','Iré al cine cada semana.'],correct:1,tip:'iba = I used to go (imperfecto of ir). Cada semana signals habitual past action → imperfecto.'},
+{type:'mc',badge:'gram',rule:'Imperfecto irregular - ir',q:'What is the imperfecto of "ir" for ella?',opts:['fue','iba','iría','va'],correct:1,tip:'ir is irregular in imperfecto: iba/ibas/iba/íbamos/iban.'},
+{type:'mc',badge:'voc',rule:'City services',q:'What is "el transporte público"?',opts:['private transport','public transport','air transport','water transport'],correct:1,tip:'el transporte público=public transport · el metro=underground/subway · el autobús=bus · el tranvía=tram'},
+{type:'mc',badge:'gram',rule:'Imperfecto - descripción',q:'Which sentence describes the past?',opts:['Fui a la escuela ayer.','De niño, vivía en un pueblo pequeño.','Me levanté tarde el domingo.','Llegué tarde a la reunión.'],correct:1,tip:'Imperfecto for descriptions: De niño vivía = When I was a child I lived (describing a state).'},
+{type:'mc',badge:'gram',rule:'Imperfecto vs indefinido contrast',q:'"Mientras cocinaba, llegó mi amigo." Here:',opts:['cocinaba=indefinido, llegó=imperfecto','cocinaba=imperfecto (background), llegó=indefinido (event)','both are imperfecto','both are indefinido'],correct:1,tip:'Imperfecto = background/ongoing (cocinaba=was cooking). Indefinido = event that interrupted (llegó=arrived).'},
+{type:'mc',badge:'voc',rule:'City vs countryside',q:'What is a disadvantage of living in the city?',opts:['lack of services','noise and pollution','few job opportunities','no cultural activities'],correct:1,tip:'City disadvantages: ruido(noise) · contaminación(pollution) · estrés(stress) · tráfico(traffic)'},
+{type:'mc',badge:'gram',rule:'Imperfecto - tener',q:'Complete: Cuando era pequeño, ___ un perro.',opts:['tuve','tengo','tenía','tendré'],correct:2,tip:'cuando era pequeño → imperfecto (description of childhood). tenía = I had (imperfecto of tener).'},
+{type:'mc',badge:'gram',rule:'Imperfecto irregular - ver',q:'What is the imperfecto of "ver" for yo?',opts:['vi','vería','veía','ve'],correct:2,tip:'ver is irregular in imperfecto: veía/veías/veía/veíamos/veían. Note the accent!'},
+{type:'mc',badge:'voc',rule:'Giving directions',q:'What does "girar a la izquierda" mean?',opts:['go straight ahead','turn right','turn left','go back'],correct:2,tip:'girar/doblar a la izquierda=turn left · girar a la derecha=turn right · seguir recto=go straight · dar la vuelta=turn around'},
+{type:'mc',badge:'gram',rule:'Imperfecto - cuando era niño',q:'Complete: Cuando ___ niño, jugaba en el parque.',opts:['fue','soy','era','estaba'],correct:2,tip:'era niño = was a child (imperfecto of ser). Both verbs in same time frame → both imperfecto.'},
+{type:'mc',badge:'voc',rule:'Environment',q:'What is "la contaminación"?',opts:['traffic','pollution','noise','overpopulation'],correct:1,tip:'la contaminación=pollution · el tráfico=traffic · el ruido=noise · la superpoblación=overpopulation'},
+{type:'mc',badge:'gram',rule:'Imperfecto - todos los días',q:'Which marker signals imperfecto?',opts:['ayer','el año pasado','de repente','todos los días'],correct:3,tip:'Imperfecto markers: todos los días · siempre · normalmente · antes · de niño · cuando era joven · frecuentemente'},
+{type:'mc',badge:'gram',rule:'Imperfecto - contrast summary',q:'Complete: Cuando ___ en el campo, ___ muy feliz.',opts:['viví / fui','vivía / era','viví / era','vivía / fui'],correct:1,tip:'Both describe ongoing states in the past → both imperfecto. vivía (lived) / era (was).'},
+{type:'fill',badge:'gram',rule:'Imperfecto - yo -ar',q:'De niña, yo ___ en el parque todos los días. (play)',blank:'jugaba',hint:'jugar → imperfecto → yo',tip:'jugar → jugaba (yo). -ar imperfecto: -aba/-abas/-aba/-ábamos/-aban'},
+{type:'fill',badge:'gram',rule:'Imperfecto - ser',q:'Cuando ___ pequeño, vivía en Oaxaca.',blank:'era',hint:'ser → imperfecto → yo',tip:'ser imperfecto: era/eras/era/éramos/eran. Cuando era pequeño = When I was young.'},
+{type:'fill',badge:'voc',rule:'City',q:'El ___ de la ciudad tiene muchos servicios. (town hall)',blank:'ayuntamiento',hint:'town hall = el ___',tip:'el ayuntamiento = town hall. Provides city services.'},
+{type:'fill',badge:'gram',rule:'Imperfecto - ir',q:'De joven, mi padre ___ a trabajar a pie.',blank:'iba',hint:'ir → imperfecto → él',tip:'ir imperfecto: iba/ibas/iba/íbamos/iban. iba a trabajar = used to go to work.'},
+{type:'fill',badge:'gram',rule:'Imperfecto vs indefinido',q:'Mientras ___ (yo), llegó una carta. (read)',blank:'leía',hint:'leer → imperfecto → yo',tip:'Mientras + imperfecto (background action). llegó (indefinido) = the event that arrived.'},
+{type:'fill',badge:'voc',rule:'Countryside',q:'Prefiero el ___ a la ciudad porque es más tranquilo.',blank:'campo',hint:'countryside = el ___',tip:'el campo = the countryside. más tranquilo = quieter/more peaceful.'},
+{type:'fill',badge:'gram',rule:'Imperfecto - nosotros',q:'De niños, nosotros ___ juntos al colegio. (walk)',blank:'caminábamos',hint:'caminar → imperfecto → nosotros',tip:'nosotros: -ábamos for -ar verbs. caminábamos = we used to walk.'},
+{type:'fill',badge:'gram',rule:'Imperfecto - ver',q:'Antes, ___ la televisión hasta muy tarde. (yo)',blank:'veía',hint:'ver → imperfecto irregular → yo',tip:'ver → veía (irregular imperfecto). veía = I used to watch.'},
+{type:'fill',badge:'voc',rule:'Directions',q:'Siga recto y luego ___ a la derecha.',blank:'gire',hint:'turn (formal command) = ___',tip:'gire = turn (formal imperative of girar). Siga recto = Go straight ahead.'},
+{type:'fill',badge:'gram',rule:'Imperfecto - haber',q:'Antes ___ menos contaminación en la ciudad.',blank:'había',hint:'haber → imperfecto',tip:'había = there was/there were (imperfecto of haber/hay). No changes for singular/plural.'},
+{type:'fill',badge:'voc',rule:'City problem',q:'El gran problema de las ciudades modernas es la ___.',blank:'contaminación',hint:'pollution = la ___',tip:'la contaminación = pollution. un gran problema = a big problem.'},
+{type:'fill',badge:'gram',rule:'Imperfecto - tener',q:'Cuando ___ veinte años, no tenía coche.',blank:'tenía',hint:'tener → imperfecto → yo',tip:'tener → tenía (yo). Regular -er imperfecto. When I was twenty = cuando tenía veinte años.'},
+{type:'fill',badge:'gram',rule:'Imperfecto - ellos',q:'Mis abuelos ___ en un pueblo pequeño de Jalisco.',blank:'vivían',hint:'vivir → imperfecto → ellos',tip:'ellos/ellas/ustedes → vivían (-ir: -ían). vivían = they lived/used to live.'},
+{type:'fill',badge:'voc',rule:'Transport',q:'En la ciudad, es mejor usar el ___ público.',blank:'transporte',hint:'transport = el ___',tip:'el transporte público = public transport. mejor usar = better to use.'},
+{type:'fill',badge:'gram',rule:'Imperfecto - description',q:'El pueblo ___ muy pequeño y tranquilo. (to be - ser)',blank:'era',hint:'ser → imperfecto → él/ello',tip:'era = was (imperfecto of ser for él/ella/ello). Describing the village → imperfecto.'},
+{type:'ord',badge:'gram',rule:'Imperfecto - rutina pasada',q:'Order: When I was a child I went to school by bus.',words:['al','iba','en','niño,','colegio','Cuando','autobús.','era'],sentence:'Cuando era niño, iba al colegio en autobús.',tip:'era niño (imperfecto, description) + iba (imperfecto, past habit).'},
+{type:'ord',badge:'gram',rule:'Imperfecto vs indefinido',q:'Order: I was reading when my phone rang.',words:['sonó','Estaba','el','cuando','móvil.','leyendo'],sentence:'Estaba leyendo cuando sonó el móvil.',tip:'estaba leyendo (imperfecto continuo, ongoing) + sonó (indefinido, event).'},
+{type:'ord',badge:'voc',rule:'City directions',q:'Order: Turn left at the traffic lights and go straight.',words:['semáforo','izquierda','Gire','luego','el','y','en','siga','a','la','recto.'],sentence:'Gire a la izquierda en el semáforo y luego siga recto.',tip:'Gire a la izquierda = turn left. en el semáforo = at the traffic lights. siga recto = go straight.'},
+{type:'ord',badge:'gram',rule:'Imperfecto - descripción',q:'Order: When we lived in the countryside, life was simpler.',words:['la','en','Cuando','más','vivíamos','sencilla.','campo,','el','vida','era'],sentence:'Cuando vivíamos en el campo, la vida era más sencilla.',tip:'vivíamos (nosotros imperfecto) + era (imperfecto description). más sencilla = simpler.'},
+{type:'ord',badge:'gram',rule:'Imperfecto - antes',q:'Order: Before, people used to walk more and use less transport.',words:['la','más','usaban','Antes,','gente','menos','caminaba','transporte.','la','y'],sentence:'Antes, la gente caminaba más y usaba menos transporte.',tip:'antes (before) signals imperfecto. la gente (people) takes 3rd person singular.'},
+{type:'ord',badge:'voc',rule:'City vs campo',q:'Order: I prefer the countryside because there is less pollution.',words:['menos','prefiero','campo','el','hay','porque','contaminación.'],sentence:'Prefiero el campo porque hay menos contaminación.',tip:'porque = because. hay menos contaminación = there is less pollution.'},
+{type:'ord',badge:'gram',rule:'Había - imperfecto de hay',q:'Order: Before there were more trees in this area.',words:['en','había','esta','Antes','árboles','zona.','más'],sentence:'Antes había más árboles en esta zona.',tip:'había = there were (imperfecto of hay). más árboles = more trees.'},
+{type:'ord',badge:'gram',rule:'Mientras + imperfecto',q:'Order: While she was cooking, he was watching TV.',words:['veía','cocinaba,','la','ella','Mientras','él','televisión.'],sentence:'Mientras ella cocinaba, él veía la televisión.',tip:'mientras + imperfecto = while + was doing. Both actions ongoing simultaneously.'},
+{type:'ord',badge:'voc',rule:'City problems',q:'Order: The main problem of large cities is traffic and pollution.',words:['el','las','contaminación.','grandes','tráfico','de','principales','El','y','ciudades','problema','son'],sentence:'El principal problema de las grandes ciudades son el tráfico y la contaminación.',tip:'el principal problema = the main problem. grandes ciudades = large cities.'},
+{type:'ord',badge:'gram',rule:'Imperfecto completo',q:'Order: As a child I lived in the countryside. There was a river near my house.',words:['campo.','niño,','vivía','un','río','había','Cuando','mi','cerca','en','de','el','era','casa.'],sentence:'Cuando era niño, vivía en el campo. Había un río cerca de mi casa.',tip:'era niño + vivía (both imperfecto, description of childhood). había = there was.'}
+]}
+];
+
+</script>
+</body>
+</html>
